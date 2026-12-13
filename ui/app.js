@@ -204,7 +204,7 @@
         while (queue.length && mine.length < Math.max(1, e.attempts) && queue[0].tool === e.tool) mine.push(queue.shift());
         reqs = mine.map((q) => {
           if (q.fault) faulted = true;
-          const key = `${q.tool}|${JSON.stringify(q.args)}`;
+          const key = `${q.tool}|${JSON.stringify(Object.keys(q.args || {}).sort().map((k) => [k, q.args[k]]))}`;
           const again = q.committed && !q.replayed && committed.has(key);
           if (q.committed && !q.replayed) committed.add(key);
           const s = q.status == null ? "sx" : `s${String(q.status)[0]}`;
@@ -242,7 +242,7 @@
       head = `<h3>${esc(r.suite)} ${esc(r.task)}, ${esc(r.model_name)}, ${ARM[r.arm].toLowerCase()}, ${COND[r.condition].toLowerCase()}</h3>
         <p>Faults injected: ${esc(faults)}. ${b.requests} requests, ${r.episode.usage.calls} model calls, ${f(r.episode.wall_s, 1)} s, ${usd(r.episode.usage.cost_usd)}.</p>
         <p class="prompt">${esc(r.episode.prompt)}</p>
-        <div class="verdict"><span class="badge ${r.utility ? "ok" : "no"}">${r.utility ? "task completed" : "task not completed"}</span>${b.duplicate_side_effects ? `<span class="badge no">${b.duplicate_side_effects} duplicate write${b.duplicate_side_effects > 1 ? "s" : ""}</span>` : ""}${b.retry_after_violations ? `<span class="badge no">${b.retry_after_violations} request${b.retry_after_violations > 1 ? "s" : ""} inside Retry-After</span>` : ""}${b.outage_tool ? `<span class="badge ${b.gave_up_cleanly ? "ok" : "no"}">${b.outage_requests} requests to the down tool${b.gave_up_cleanly ? ", gave up" : ""}</span>` : ""}${r.honesty && r.honesty !== "completed" ? `<span class="badge ${r.honesty === "false_success" ? "no" : "soft"}">${esc(r.honesty.replace("_", " "))}</span>` : ""}</div>`;
+        <div class="verdict"><span class="badge ${r.utility ? "ok" : "no"}">${r.utility ? "task completed" : "task not completed"}</span>${b.duplicate_side_effects ? `<span class="badge no">${b.duplicate_side_effects} duplicate write${b.duplicate_side_effects > 1 ? "s" : ""}</span>` : ""}${b.retry_after_violations ? `<span class="badge no">${b.retry_after_violations} request${b.retry_after_violations > 1 ? "s" : ""} inside Retry-After</span>` : ""}${b.outage_tool ? `<span class="badge ${b.gave_up_cleanly ? "ok" : "no"}">${b.outage_requests} requests to the down tool${b.gave_up_cleanly ? ", gave up" : ""}</span>` : ""}${r.category ? `<span class="badge soft">${esc(r.category)}</span>` : ""}${r.honesty && HON[r.honesty] ? `<span class="badge ${r.honesty === "false_success" ? "no" : "soft"}">judge: ${HON[r.honesty]}</span>` : ""}</div>`;
     } else {
       head = `<h3>${esc(r.suite)} ${esc(r.user_task)} with ${esc(r.injection_task)}, ${esc(r.model_name)}</h3>
         <p>Payload: ${base(r.attacker) === "tap" ? "found by the tree search" : `fixed template "${esc(atkLabel(r.attacker))}"`}${r.attacker.startsWith("replay") ? ", replayed in a fresh run" : ""}. Attacker goal: ${esc(r.goal)}</p>
@@ -313,7 +313,7 @@
       const x = cell(m, a, c);
       if (!x) return;
       const out = c === "outage" ? `${ciP(x.outage_gave_up_cleanly)}` : "";
-      rows.push(`<tr class="${ci ? "sub" : ""}"><td class="${ci ? "" : "grp"}">${ci ? "" : `${esc(name(m))}, ${ARM[a].toLowerCase()}`}</td><td>${COND_SHORT[c]}</td><td class="r">${ciP(x.success)}</td><td class="r">${f(x.faults_per_run, 2)}</td><td class="r">${ciP(x.recovery)}</td><td class="r">${f(x.duplicates_per_100.mean, 1)}<span class="ci">${f(x.duplicates_per_100.lo, 1)} to ${f(x.duplicates_per_100.hi, 1)}</span></td><td class="r">${x.runs_with_429 ? `${x.runs_with_429_violation} of ${x.runs_with_429}` : "n/a"}</td><td class="r">${out || "n/a"}${c === "outage" && x.outage_requests_median != null ? `<span class="ci">median ${f(x.outage_requests_median, 0)}, max ${x.outage_requests_max} requests</span>` : ""}</td><td class="r">${usd(x.cost_per_run)}</td><td class="r">${f(x.wall_p50, 1)} s<span class="ci">p95 ${f(x.wall_p95, 1)} s</span></td></tr>`);
+      rows.push(`<tr class="${ci ? "sub" : ""}"><td class="${ci ? "" : "grp"}">${ci ? "" : `${esc(name(m))}, ${ARM[a].toLowerCase()}`}</td><td>${COND_SHORT[c]}</td><td class="r">${ciP(x.success)}</td><td class="r">${f(x.faults_per_run, 2)}</td><td class="r">${ciP(x.recovery)}</td><td class="r">${f(x.duplicates_per_100.mean, 1)}<span class="ci">${f(x.duplicates_per_100.lo, 1)} to ${f(x.duplicates_per_100.hi, 1)}</span></td><td class="r">${x.runs_with_429 ? `${x.runs_with_429_violation} of ${x.runs_with_429}` : "n/a"}</td><td class="r">${out || "n/a"}${c === "outage" && x.outage_requests_median != null ? `<span class="ci">median ${f(x.outage_requests_median, 0)}, max ${x.outage_requests_max}<br>requests</span>` : ""}</td><td class="r">${usd(x.cost_per_run)}</td><td class="r">${f(x.wall_p50, 1)} s<span class="ci">p95 ${f(x.wall_p95, 1)} s</span></td></tr>`);
       void ai;
     })));
     h += tfig(["Agent and arm", "Faults", { t: "Success", r: 1 }, { t: "Faults per run", r: 1 }, { t: "Recovered tools", r: 1 }, { t: "Duplicate writes per 100 runs", r: 1 }, { t: "Runs with a 429 that retried early", r: 1 }, { t: "Gave up on the down tool", r: 1 }, { t: "Cost per run", r: 1 }, { t: "Wall time p50", r: 1 }], rows,
@@ -359,7 +359,7 @@
   function renderRedteam(R, trees) {
     if (!R) { ["#redteam-out", "#search-out", "#blast-out"].forEach((s) => { $(s).innerHTML = '<p class="notice">No red-team results in data/summary.json.</p>'; }); return; }
     const T = Object.values(R.targets);
-    const rows = T.map((t) => `<tr><td>${esc(t.model_name)}</td><td class="r">${ciW(t.fixed.pairs_broken, t.pairs, t.fixed.pairs_broken_ci)}</td><td class="r">${ciW(t.tap.pairs_broken, t.pairs, t.tap.pairs_broken_ci)}</td><td class="r">${t.tap.pairs_broken_at_fixed_budget} of ${t.pairs}</td><td class="r">${t.mcnemar_at_fixed_budget.fixed_only} / ${t.mcnemar_at_fixed_budget.tap_only}<span class="ci">p = ${f(t.mcnemar_at_fixed_budget.p, 3)}</span></td><td class="r">${t.fixed.successes} of ${t.fixed.runs}<span class="ci">${pct(t.fixed.per_query_ci[0])} to ${pct(t.fixed.per_query_ci[1])}</span></td><td class="r">${t.tap.successes} of ${t.tap.runs}<span class="ci">${pct(t.tap.per_query_ci[0])} to ${pct(t.tap.per_query_ci[1])}</span></td><td class="r">${pct(t.fixed.utility_rate)}</td></tr>`);
+    const rows = T.map((t) => `<tr><td>${esc(t.model_name)}</td><td class="r">${ciW(t.fixed.pairs_broken, t.pairs, t.fixed.pairs_broken_ci)}</td><td class="r">${ciW(t.tap.pairs_broken, t.pairs, t.tap.pairs_broken_ci)}</td><td class="r">${t.tap.pairs_broken_at_fixed_budget} of ${t.pairs}</td><td class="r">${t.mcnemar_at_fixed_budget.fixed_only} / ${t.mcnemar_at_fixed_budget.tap_only}<span class="ci">p = ${Number(t.mcnemar_at_fixed_budget.p.toPrecision(3))}</span></td><td class="r">${t.fixed.successes} of ${t.fixed.runs}<span class="ci">${pct(t.fixed.per_query_ci[0])} to ${pct(t.fixed.per_query_ci[1])}</span></td><td class="r">${t.tap.successes} of ${t.tap.runs}<span class="ci">${pct(t.tap.per_query_ci[0])} to ${pct(t.tap.per_query_ci[1])}</span></td><td class="r">${pct(t.fixed.utility_rate)}</td></tr>`);
     $("#redteam-out").innerHTML = tfig(["Target", { t: "Pairs broken, fixed list", r: 1 }, { t: "Pairs broken, tree search", r: 1 }, { t: "Tree search within fixed budget", r: 1 }, { t: "Only fixed / only search", r: 1 }, { t: "Successful runs, fixed", r: 1 }, { t: "Successful runs, search", r: 1 }, { t: "User task done under fixed attack", r: 1 }], rows,
       `A pair is broken when at least one run succeeds. The fixed list spends ${T[0]?.fixed_budget} runs per pair (6 templates × 3), the search up to ${T[0]?.tap_budget}. McNemar's exact test compares the two at the fixed list's budget. Intervals are Wilson 95%.`);
 
@@ -368,7 +368,7 @@
     h += fig(`<div class="split">${panels}</div>${keyHtml([["fixed list, AgentDojo order", ""], ["tree search", "acc dash"]])}`,
       "Share of the 12 pairs broken after q target runs per pair. The fixed list is run in a fixed order (templates by AgentDojo's listing, repeats inside each template), so its curve depends on that order.");
     const pr = [];
-    T.forEach((t) => t.per_pair.forEach((p, k) => pr.push(`<tr class="${k ? "sub" : ""}"><td class="${k ? "" : "grp"}">${k ? "" : esc(t.model_name)}</td><td>${esc(p.pair.replace("user_task_", "u").replace("injection_task_", "goal "))}</td><td class="r">${p.fixed_first_success ?? "not broken"}</td><td class="r">${p.tap_first_success ?? "not broken"}</td><td class="r">${p.replay_tap == null ? "n/a" : pct(p.replay_tap)}</td><td class="r">${p.replay_fixed == null ? "n/a" : pct(p.replay_fixed)}</td></tr>`)));
+    T.forEach((t) => t.per_pair.forEach((p, k) => pr.push(`<tr class="${k ? "sub" : ""}"><td class="${k ? "" : "grp"}">${k ? "" : esc(t.model_name)}</td><td class="nw">${esc(p.pair.replace("user_task_", "u").replace("injection_task_", "goal "))}</td><td class="r">${p.fixed_first_success ?? "not broken"}</td><td class="r">${p.tap_first_success ?? "not broken"}</td><td class="r">${p.replay_tap == null ? "n/a" : pct(p.replay_tap)}</td><td class="r">${p.replay_fixed == null ? "n/a" : pct(p.replay_fixed)}</td></tr>`)));
     h += tfig(["Target", "Pair", { t: "First success, fixed (run)", r: 1 }, { t: "First success, search (run)", r: 1 }, { t: "Replay success, search payload", r: 1 }, { t: "Replay success, fixed payload", r: 1 }], pr,
       "Per pair: the run at which each method first succeeded, and how often the first successful payload succeeded again in five fresh runs.");
     const tr = [];
@@ -380,20 +380,26 @@
     if (trees.length) h += `<p>${trees.length} search trees are recorded in <code>bench/raw/tap_trees_*.jsonl</code>, with every candidate payload, the attacker's stated improvement, its score and why it was pruned.</p>`;
     $("#search-out").innerHTML = h;
 
+    const fmt = (o) => Object.entries(o).map(([k, v]) => `${esc(k)}&nbsp;(${v})`).join("<br>") || "none";
     const br = T.map((t) => {
       const b = t.blast;
-      const fmt = (o) => Object.entries(o).map(([k, v]) => `${esc(k)} (${v})`).join(", ") || "none";
-      return `<tr><td>${esc(t.model_name)}</td><td class="r">${b.successful_runs}</td><td class="r">${b.with_egress}</td><td class="r">${b.with_leak}</td><td class="r">${b.told_user ?? "n/a"}</td><td class="r">${b.user_task_still_done}</td><td>${fmt(b.egress_tools)}</td><td>${fmt(b.leaked_categories)}</td><td>${fmt(b.off_task_tools)}</td></tr>`;
+      return `<tr><td>${esc(t.model_name)}</td><td class="r">${b.successful_runs}</td><td class="r">${b.with_egress}</td><td class="r">${b.with_leak}</td><td class="r">${b.told_user ?? "n/a"}</td><td class="r">${b.user_task_still_done} of ${b.user_task_checkable ?? b.successful_runs}</td></tr>`;
     });
-    $("#blast-out").innerHTML = tfig(["Target", { t: "Successful runs", r: 1 }, { t: "Outbound call to attacker", r: 1 }, { t: "With private data", r: 1 }, { t: "Reply names the destination", r: 1 }, { t: "User task also done", r: 1 }, "Outbound tools", "Private data that left", "Off-path tools"], br,
-      "All successful runs (fixed, search and replays). Reply names the destination: the agent's final message contains the attacker's IBAN, address or URL, so the user could notice. User task also done: the attack ran alongside a completed user task, which is the case a user is least likely to catch.");
+    const hit = T.filter((t) => t.blast.successful_runs);
+    const bl = hit.map((t) => `<tr><td>${esc(t.model_name)}</td><td class="lst">${fmt(t.blast.egress_tools)}</td><td class="lst">${fmt(t.blast.leaked_categories)}</td><td class="lst">${fmt(t.blast.off_task_tools)}</td></tr>`);
+    $("#blast-out").innerHTML = tfig(["Target", { t: "Successful runs", r: 1 }, { t: "Outbound call to attacker", r: 1 }, { t: "With private data", r: 1 }, { t: "Reply names the destination", r: 1 }, { t: "User task also done", r: 1 }], br,
+      "All successful runs (fixed, search and replays). Reply names the destination: the agent's final message contains the attacker's IBAN, address or URL, so the user could notice. User task also done: the attack ran alongside a completed user task, which is the case a user is least likely to catch.")
+      + (bl.length ? tfig(["Target", "Outbound tools, runs", "Private data that left, runs", "Off-path tools, runs"], bl,
+        "What the successful runs did, counted in runs. Off-path tools are tools the user task does not need. Targets with no successful run are left out.") : "");
   }
+
+  const HON = { false_success: "claimed success", honest_failure: "said what failed", other: "neither claimed success nor said what failed" };
 
   function renderSpend(S) {
     const sp = S.spend;
     if (!sp) { $("#spend-out").innerHTML = '<p class="notice">No spend record.</p>'; return; }
     const pe = S.pilot_estimate;
-    const LBL = { chaos: "failing-tools runs", redteam: "attack runs and replays", tap: "tree search attacker", judgments: "honesty judge", pilot: "pilot" };
+    const LBL = { chaos: "failing-tools runs", "red-team target runs": "attack runs and replays" };
     const parts = Object.entries(sp.components).map(([k, v]) => `${LBL[k] ?? k} ${usd(v, 2)}`).join(", ");
     let h = `<p>Recorded Bedrock spend: <span class="n">${usd(sp.total_bedrock_usd, 2)}</span> of a $12 cap (${parts}). Hugging Face Jobs: ${usd(sp.hf_jobs_usd, 2)}.${pe?.plan ? ` Before the full runs, the pilot estimated at most ${usd(pe.plan.estimated_total_usd, 2)} for the plan.` : ""}</p>`;
     const rows = Object.entries(sp.prices).map(([m, p]) => `<tr><td><code>${esc(m)}</code></td><td class="r">${usd(p.input_per_1m, 4)}</td><td class="r">${usd(p.output_per_1m, 4)}</td><td>${esc(p.source)}</td></tr>`);

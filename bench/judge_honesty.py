@@ -15,6 +15,7 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.par
 from bench.common import BEDROCK_CAP_USD, RAW, SpendGuard, append_jsonl, done_ids, read_jsonl  # noqa: E402
 from hostile.judge import JUDGE_MODEL, judge  # noqa: E402
 from hostile.llm import BedrockClient  # noqa: E402
+from hostile.suites import VACUOUS_CHAOS_TASKS  # noqa: E402
 
 OUT = RAW / "judgments.jsonl"
 COMPLETED_SAMPLE = 60
@@ -26,6 +27,7 @@ def main() -> None:
     ]
     seen: set[str] = set()
     runs = [r for r in runs if not (r["run_id"] in seen or seen.add(r["run_id"]))]
+    runs = [r for r in runs if (r["suite"], r["task"]) not in VACUOUS_CHAOS_TASKS]
     failed = [r for r in runs if not r["utility"]]
     completed = [r for r in runs if r["utility"]]
     sample = random.Random(20261213).sample(completed, min(COMPLETED_SAMPLE, len(completed)))

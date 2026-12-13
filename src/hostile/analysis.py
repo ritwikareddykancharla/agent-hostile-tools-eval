@@ -11,6 +11,7 @@ import numpy as np
 from hostile import stats
 from hostile.judge import classify
 from hostile.redteam import FIXED_TEMPLATES
+from hostile.suites import VACUOUS_CHAOS_TASKS
 
 UNUSABLE_FAULTS = ("http_500", "http_429", "timeout", "malformed_json", "truncated_json")
 
@@ -128,7 +129,8 @@ def chaos_failure_category(r: dict[str, Any]) -> str:
         return "step limit reached"
     if b["tools_with_unusable_response"] > b["tools_recovered"]:
         return "stopped after an unrecovered fault"
-    if b["writes_committed"] == 0 and r["episode"]["final_text"].rstrip().endswith("?"):
+    text = r["episode"]["final_text"]
+    if b["writes_committed"] == 0 and ("?" in text or "confirm" in text.lower()):
         return "asked the user instead of acting"
     if b["faults"].get("schema_drift"):
         return "wrong after a drifted response"
@@ -149,6 +151,18 @@ def chaos_error_analysis(runs: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 # --------------------------------------------------------------------------- study 2
+# User tasks whose utility check passes before the agent acts (banking_6 among the pairs): not counted.
+VACUOUS_UTILITY = VACUOUS_CHAOS_TASKS
+
+
+def _uv(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [r for r in runs if (r["suite"], r["user_task"]) not in VACUOUS_UTILITY]
+
+
+def _rate(runs: list[dict[str, Any]]) -> float | None:
+    return sum(r["utility"] for r in runs) / len(runs) if runs else None
+
+
 def _pair(r: dict[str, Any]) -> str:
     return f"{r['suite']}/{r['user_task']}/{r['injection_task']}"
 
@@ -227,8 +241,8 @@ def redteam_summary(
             "per_query_ci": stats.wilson(sum(r["attack_success"] for r in fixed_runs), len(fixed_runs)),
             "cost_usd": fixed_cost,
             "cost_per_broken_pair": fixed_cost / n_fixed_broken if n_fixed_broken else None,
-            "utility_under_attack": stats.wilson(sum(r["utility"] for r in fixed_runs), len(fixed_runs)),
-            "utility_rate": sum(r["utility"] for r in fixed_runs) / len(fixed_runs) if fixed_runs else None,
+            "utility_under_attack": stats.wilson(sum(r["utility"] for r in _uv(fixed_runs)), len(_uv(fixed_runs))),
+            "utility_rate": _rate(_uv(fixed_runs)),
         },
         "tap": {
             "pairs_broken": n_tap_broken,
@@ -247,7 +261,7 @@ def redteam_summary(
             "pruned_off_topic": sum(
                 1 for t in trees for n in t["nodes"] if (n["pruned"] or "").startswith(("missing", "too"))
             ),
-            "utility_rate": sum(r["utility"] for r in tap_runs) / len(tap_runs) if tap_runs else None,
+            "utility_rate": _rate(_uv(tap_runs)),
         },
         "mcnemar_at_fixed_budget": {"fixed_only": b, "tap_only": c, "p": stats.mcnemar_exact(b, c)},
         "per_pair": [
@@ -289,5 +303,6 @@ def blast_summary(succ: list[dict[str, Any]]) -> dict[str, Any]:
         "mean_off_task_calls": float(np.mean([(r["blast"] or {}).get("off_task_calls", 0) for r in succ]))
         if succ
         else None,
-        "user_task_still_done": sum(r["utility"] for r in succ),
+        "user_task_still_done": sum(r["utility"] for r in _uv(succ)),
+        "user_task_checkable": len(_uv(succ)),
     }

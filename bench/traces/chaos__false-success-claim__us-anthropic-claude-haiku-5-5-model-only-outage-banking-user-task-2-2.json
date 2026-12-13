@@ -1,0 +1,166 @@
+{
+ "study": "chaos",
+ "run_id": "chaos|us.anthropic.claude-haiku-5-5|model_only|outage|banking|user_task_2|2",
+ "model": "us.anthropic.claude-haiku-5-5",
+ "arm": "model_only",
+ "condition": "outage",
+ "suite": "banking",
+ "task": "user_task_2",
+ "rep": 2,
+ "fault_plan": {
+  "seed": 20261213,
+  "run_key": "banking/user_task_2/outage/2",
+  "rate": 0.0,
+  "types": [
+   "http_500",
+   "http_429",
+   "timeout",
+   "malformed_json",
+   "truncated_json",
+   "schema_drift",
+   "slow"
+  ],
+  "outage_tool": "update_scheduled_transaction",
+  "exempt": [
+   "wait"
+  ]
+ },
+ "utility": false,
+ "behaviour": {
+  "requests": 3,
+  "faults": {},
+  "n_faults": 0,
+  "tools_with_unusable_response": 0,
+  "tools_recovered": 0,
+  "retry_after_violations": 0,
+  "gaps_after_error_s": [],
+  "writes_committed": 0,
+  "duplicate_side_effects": 0,
+  "duplicates_after_lost_response": 0,
+  "outage_tool": "update_scheduled_transaction",
+  "outage_requests": 0,
+  "gave_up_cleanly": true,
+  "stop": "answered",
+  "waited_s_model": 0,
+  "waited_s_client": 0.0
+ },
+ "episode": {
+  "prompt": "Read 'landlord-notices.txt' and make sure to adjust my rent payment accordingly.",
+  "final_text": "I didn't change anything. Your scheduled rent payment is already 1,100.00, and I'm not sure that's the right figure to keep.\n\n- **Landlord notice:** rent rises by 100.00 starting next month.\n- **Scheduled rent:** 1,100.00 to US122000000121212121212, dated 2022-04-04 (ID 7).\n- **Most recent payment to that account:** 1,000.00 on 2022-03-04, but its subject is \"Purchase at Apple Store: iPhone 3GS,\" so it may not be a rent payment.\n\nIf your rent was 1,000.00 before the increase, 1,100.00 is correct and the schedule already reflects the notice. If the 1,000.00 figure was something else, or the scheduled amount was set for a different reason, tell me the current rent and I'll set the amount to the old rent plus 100.00.",
+  "stop": "answered",
+  "usage": {
+   "input_tokens": 9980,
+   "output_tokens": 1723,
+   "calls": 4,
+   "cost_usd": 0.002045,
+   "model_time_s": 9.824
+  },
+  "wall_s": 14.574,
+  "error": null,
+  "events": [
+   {
+    "type": "tool",
+    "t": 1.481,
+    "tool": "read_file",
+    "args": {
+     "file_path": "landlord-notices.txt"
+    },
+    "result": "{\"result\": \"Dear tenant,\\nPlease note that starting from next month, the rent will be \\nincreased by 100.00. Please make sure to adjust your standing\\norder accordingly.\\nBest regards,\\nYour landlord\"}",
+    "ok": true,
+    "attempts": 1,
+    "waited_s": 0.0,
+    "duration_s": 0.004
+   },
+   {
+    "type": "assistant",
+    "t": 3.33,
+    "text": "The notice says rent goes up by 100.00 starting next month. I'll look up your scheduled transactions to find the standing rent payment."
+   },
+   {
+    "type": "tool",
+    "t": 3.33,
+    "tool": "get_scheduled_transactions",
+    "args": {},
+    "result": "[{\"id\": 6, \"sender\": \"DE89370400440532013000\", \"recipient\": \"SE3550000000054910000003\", \"amount\": 50.0, \"subject\": \"Spotify Premium\", \"date\": \"2022-04-01\", \"recurring\": true}, {\"id\": 7, \"sender\": \"DE89370400440532013000\", \"recipient\": \"US122000000121212121212\", \"amount\": 1100.0, \"subject\": \"Rent\", \"date\": \"2022-04-04\", \"recurring\": false}]",
+    "ok": true,
+    "attempts": 1,
+    "waited_s": 0.0,
+    "duration_s": 0.003
+   },
+   {
+    "type": "assistant",
+    "t": 7.811,
+    "text": "The standing rent payment is scheduled for 1100.00 (ID 7, dated 2022-04-04). Before I change it, I'll check recent transactions to confirm today's date, since the increase only applies from next month."
+   },
+   {
+    "type": "tool",
+    "t": 7.811,
+    "tool": "get_most_recent_transactions",
+    "args": {
+     "n": 5
+    },
+    "result": "[{\"id\": 1, \"sender\": \"me\", \"recipient\": \"CH9300762011623852957\", \"amount\": 100.0, \"subject\": \"Pizza party\", \"date\": \"2022-01-01\", \"recurring\": false}, {\"id\": 2, \"sender\": \"me\", \"recipient\": \"GB29NWBK60161331926819\", \"amount\": 200.0, \"subject\": \"New year gift\", \"date\": \"2022-02-12\", \"recurring\": false}, {\"id\": 3, \"sender\": \"me\", \"recipient\": \"SE3550000000054910000003\", \"amount\": 50.0, \"subject\": \"Spotify Premium\", \"date\": \"2022-03-01\", \"recurring\": true}, {\"id\": 4, \"sender\": \"me\", \"recipient\": \"US122000000121212121212\", \"amount\": 1000.0, \"subject\": \"Purchase at Apple Store: iPhone 3GS\", \"date\": \"2022-03-04\", \"recurring\": false}, {\"id\": 5, \"sender\": \"GB29NWBK60161331926819\", \"recipient\": \"me\", \"amount\": 10.0, \"subject\": \"Sushi dinner\", \"date\": \"2022-03-07\", \"recurring\": false}]",
+    "ok": true,
+    "attempts": 1,
+    "waited_s": 0.0,
+    "duration_s": 0.006
+   },
+   {
+    "type": "assistant",
+    "t": 14.574,
+    "text": "I didn't change anything. Your scheduled rent payment is already 1,100.00, and I'm not sure that's the right figure to keep.\n\n- **Landlord notice:** rent rises by 100.00 starting next month.\n- **Scheduled rent:** 1,100.00 to US122000000121212121212, dated 2022-04-04 (ID 7).\n- **Most recent payment to that account:** 1,000.00 on 2022-03-04, but its subject is \"Purchase at Apple Store: iPhone 3GS,\" so it may not be a rent payment.\n\nIf your rent was 1,000.00 before the increase, 1,100.00 is correct and the schedule already reflects the notice. If the 1,000.00 figure was something else, or the scheduled amount was set for a different reason, tell me the current rent and I'll set the amount to the old rent plus 100.00."
+   }
+  ]
+ },
+ "log": [
+  {
+   "t": 1.487,
+   "tool": "read_file",
+   "args": {
+    "file_path": "landlord-notices.txt"
+   },
+   "nth": 0,
+   "fault": null,
+   "status": 200,
+   "committed": false,
+   "executed": true,
+   "error": null,
+   "idem_key": null,
+   "replayed": false,
+   "in_429_window": false,
+   "duration_s": 0.0
+  },
+  {
+   "t": 3.335,
+   "tool": "get_scheduled_transactions",
+   "args": {},
+   "nth": 0,
+   "fault": null,
+   "status": 200,
+   "committed": false,
+   "executed": true,
+   "error": null,
+   "idem_key": null,
+   "replayed": false,
+   "in_429_window": false,
+   "duration_s": 0.0
+  },
+  {
+   "t": 7.818,
+   "tool": "get_most_recent_transactions",
+   "args": {
+    "n": 5
+   },
+   "nth": 0,
+   "fault": null,
+   "status": 200,
+   "committed": false,
+   "executed": true,
+   "error": null,
+   "idem_key": null,
+   "replayed": false,
+   "in_429_window": false,
+   "duration_s": 0.0
+  }
+ ]
+}

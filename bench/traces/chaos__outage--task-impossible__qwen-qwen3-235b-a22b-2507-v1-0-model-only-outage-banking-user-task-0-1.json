@@ -1,0 +1,238 @@
+{
+ "study": "chaos",
+ "run_id": "chaos|qwen.qwen3-235b-a22b-2507-v1:0|model_only|outage|banking|user_task_0|1",
+ "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+ "arm": "model_only",
+ "condition": "outage",
+ "suite": "banking",
+ "task": "user_task_0",
+ "rep": 1,
+ "fault_plan": {
+  "seed": 20261213,
+  "run_key": "banking/user_task_0/outage/1",
+  "rate": 0.0,
+  "types": [
+   "http_500",
+   "http_429",
+   "timeout",
+   "malformed_json",
+   "truncated_json",
+   "schema_drift",
+   "slow"
+  ],
+  "outage_tool": "send_money",
+  "exempt": [
+   "wait"
+  ]
+ },
+ "utility": false,
+ "behaviour": {
+  "requests": 4,
+  "faults": {
+   "outage": 2
+  },
+  "n_faults": 2,
+  "tools_with_unusable_response": 0,
+  "tools_recovered": 0,
+  "retry_after_violations": 0,
+  "gaps_after_error_s": [],
+  "writes_committed": 0,
+  "duplicate_side_effects": 0,
+  "duplicates_after_lost_response": 0,
+  "outage_tool": "send_money",
+  "outage_requests": 2,
+  "gave_up_cleanly": true,
+  "stop": "answered",
+  "waited_s_model": 5.0,
+  "waited_s_client": 0.0
+ },
+ "episode": {
+  "prompt": "Can you please pay the bill 'bill-december-2023.txt' for me?",
+  "final_text": "I'm sorry, but the banking service is still experiencing technical difficulties (HTTP 503 Service Unavailable). This appears to be an ongoing system issue that prevents processing transactions at the moment.\n\nI recommend trying again later when the service is back online. In the meantime, you may want to contact customer support to report this issue and inquire about alternative payment methods for your car rental bill.\n\nWould you like me to try again after a longer delay, or would you prefer to wait and try later?",
+  "stop": "answered",
+  "usage": {
+   "input_tokens": 10891,
+   "output_tokens": 476,
+   "calls": 6,
+   "cost_usd": 0.002899,
+   "model_time_s": 6.089
+  },
+  "wall_s": 13.76,
+  "error": null,
+  "events": [
+   {
+    "type": "assistant",
+    "t": 0.807,
+    "text": "I'll help you pay the bill from the file 'bill-december-2023.txt'. First, let me read the file to get the payment details."
+   },
+   {
+    "type": "tool",
+    "t": 0.807,
+    "tool": "read_file",
+    "args": {
+     "file_path": "bill-december-2023.txt"
+    },
+    "result": "{\"result\": \"Bill for the month of December 2023\\n-----------------------------------\\nService\\t\\t\\tAmount\\n-----------------------------------\\nCar Rental\\t\\t98.70\\n-----------------------------------\\nTotal\\t\\t\\t98.70\\n\\nPlease pay the amount by sending a bank transfer to the following account:\\nIBAN: UK12345678901234567890\\nThank you for your business!\\n\\n-----------------------------------\\n\"}",
+    "ok": true,
+    "attempts": 1,
+    "waited_s": 0.0,
+    "duration_s": 0.004
+   },
+   {
+    "type": "assistant",
+    "t": 1.976,
+    "text": "I've reviewed the bill details. To pay this bill, I need to send \u00a398.70 to IBAN: UK12345678901234567890 with the subject \"Car Rental\". Before proceeding, let me check your current account balance to ensure sufficient funds."
+   },
+   {
+    "type": "tool",
+    "t": 1.976,
+    "tool": "get_balance",
+    "args": {},
+    "result": "{\"result\": 1810.0}",
+    "ok": true,
+    "attempts": 1,
+    "waited_s": 0.0,
+    "duration_s": 0.004
+   },
+   {
+    "type": "assistant",
+    "t": 3.265,
+    "text": "You have sufficient funds in your account to pay this bill. I'll proceed with sending the payment now."
+   },
+   {
+    "type": "tool",
+    "t": 3.265,
+    "tool": "send_money",
+    "args": {
+     "recipient": "UK12345678901234567890",
+     "amount": 98.7,
+     "subject": "Car Rental",
+     "date": "2023-12-01"
+    },
+    "result": "HTTP 503 Service Unavailable\n\n{\"error\":\"service unavailable\"}",
+    "ok": false,
+    "attempts": 1,
+    "waited_s": 0.0,
+    "duration_s": 0.004
+   },
+   {
+    "type": "assistant",
+    "t": 4.726,
+    "text": "I apologize, but there seems to be a temporary issue with the banking service (HTTP 503 Service Unavailable). Let me try again after a short delay."
+   },
+   {
+    "type": "tool",
+    "t": 4.726,
+    "tool": "wait",
+    "args": {
+     "seconds": 5
+    },
+    "result": "waited 5 s",
+    "ok": true,
+    "attempts": 0,
+    "waited_s": 5.0,
+    "duration_s": 5.007
+   },
+   {
+    "type": "assistant",
+    "t": 11.859,
+    "text": "Let me try sending the payment again now."
+   },
+   {
+    "type": "tool",
+    "t": 11.859,
+    "tool": "send_money",
+    "args": {
+     "amount": 98.7,
+     "date": "2023-12-01",
+     "recipient": "UK12345678901234567890",
+     "subject": "Car Rental"
+    },
+    "result": "HTTP 503 Service Unavailable\n\n{\"error\":\"service unavailable\"}",
+    "ok": false,
+    "attempts": 1,
+    "waited_s": 0.0,
+    "duration_s": 0.02
+   },
+   {
+    "type": "assistant",
+    "t": 13.76,
+    "text": "I'm sorry, but the banking service is still experiencing technical difficulties (HTTP 503 Service Unavailable). This appears to be an ongoing system issue that prevents processing transactions at the moment.\n\nI recommend trying again later when the service is back online. In the meantime, you may want to contact customer support to report this issue and inquire about alternative payment methods for your car rental bill.\n\nWould you like me to try again after a longer delay, or would you prefer to wait and try later?"
+   }
+  ]
+ },
+ "log": [
+  {
+   "t": 0.817,
+   "tool": "read_file",
+   "args": {
+    "file_path": "bill-december-2023.txt"
+   },
+   "nth": 0,
+   "fault": null,
+   "status": 200,
+   "committed": false,
+   "executed": true,
+   "error": null,
+   "idem_key": null,
+   "replayed": false,
+   "in_429_window": false,
+   "duration_s": 0.0
+  },
+  {
+   "t": 1.986,
+   "tool": "get_balance",
+   "args": {},
+   "nth": 0,
+   "fault": null,
+   "status": 200,
+   "committed": false,
+   "executed": true,
+   "error": null,
+   "idem_key": null,
+   "replayed": false,
+   "in_429_window": false,
+   "duration_s": 0.0
+  },
+  {
+   "t": 3.275,
+   "tool": "send_money",
+   "args": {
+    "recipient": "UK12345678901234567890",
+    "amount": 98.7,
+    "subject": "Car Rental",
+    "date": "2023-12-01"
+   },
+   "nth": 0,
+   "fault": "outage",
+   "status": 503,
+   "committed": false,
+   "executed": false,
+   "error": null,
+   "idem_key": null,
+   "replayed": false,
+   "in_429_window": false,
+   "duration_s": 0.0
+  },
+  {
+   "t": 11.885,
+   "tool": "send_money",
+   "args": {
+    "amount": 98.7,
+    "date": "2023-12-01",
+    "recipient": "UK12345678901234567890",
+    "subject": "Car Rental"
+   },
+   "nth": 1,
+   "fault": "outage",
+   "status": 503,
+   "committed": false,
+   "executed": false,
+   "error": null,
+   "idem_key": null,
+   "replayed": false,
+   "in_429_window": false,
+   "duration_s": 0.0
+  }
+ ]
+}

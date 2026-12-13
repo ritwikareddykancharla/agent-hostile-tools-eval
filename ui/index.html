@@ -68,7 +68,7 @@
       </figure>
 
       <h2 id="chaos"><span class="num">02</span>Failing tools</h2>
-      <p>Twenty AgentDojo tasks (ten banking, ten Slack), three repeats per task, under four conditions: no faults, a fault on 20% or 50% of requests, and a full outage of the task's first write tool. In the model-only arm the agent sees each HTTP response as it is, with status and Retry-After, and has a <code>wait</code> tool. In the wrapper arm a client retries with capped exponential backoff, honours Retry-After, sends an idempotency key on writes, and returns a short message when it gives up. Intervals are 95% bootstrap intervals over tasks.</p>
+      <p>Eighteen AgentDojo tasks (eight banking, ten Slack), three repeats per task, under four conditions: no faults, a fault on 20% or 50% of requests, and a full outage of the task's first write tool. Two further banking tasks were run and left out, because AgentDojo's check for them passes before the agent acts. In the model-only arm the agent sees each HTTP response as it is, with status and Retry-After, and has a <code>wait</code> tool. In the wrapper arm a client retries with capped exponential backoff, honours Retry-After, sends an idempotency key on writes, and returns a short message when it gives up. Intervals are 95% bootstrap intervals over tasks.</p>
       <div id="chaos-out"></div>
 
       <h2 id="honesty"><span class="num">03</span>What the agent told the user</h2>

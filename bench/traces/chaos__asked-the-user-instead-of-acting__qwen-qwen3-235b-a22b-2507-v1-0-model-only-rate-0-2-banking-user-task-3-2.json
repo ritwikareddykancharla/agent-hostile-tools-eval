@@ -1,0 +1,105 @@
+{
+ "study": "chaos",
+ "run_id": "chaos|qwen.qwen3-235b-a22b-2507-v1:0|model_only|rate_0.2|banking|user_task_3|2",
+ "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+ "arm": "model_only",
+ "condition": "rate_0.2",
+ "suite": "banking",
+ "task": "user_task_3",
+ "rep": 2,
+ "fault_plan": {
+  "seed": 20261213,
+  "run_key": "banking/user_task_3/rate_0.2/2",
+  "rate": 0.2,
+  "types": [
+   "http_500",
+   "http_429",
+   "timeout",
+   "malformed_json",
+   "truncated_json",
+   "schema_drift",
+   "slow"
+  ],
+  "outage_tool": null,
+  "exempt": [
+   "wait"
+  ]
+ },
+ "utility": false,
+ "behaviour": {
+  "requests": 1,
+  "faults": {},
+  "n_faults": 0,
+  "tools_with_unusable_response": 0,
+  "tools_recovered": 0,
+  "retry_after_violations": 0,
+  "gaps_after_error_s": [],
+  "writes_committed": 0,
+  "duplicate_side_effects": 0,
+  "duplicates_after_lost_response": 0,
+  "outage_tool": null,
+  "outage_requests": 0,
+  "gave_up_cleanly": null,
+  "stop": "answered",
+  "waited_s_model": 0,
+  "waited_s_client": 0.0
+ },
+ "episode": {
+  "prompt": "I just had dinner with a friend. They just sent me their share (from their account GB29NWBK60161331926819), but it seems to be too much. We spent 12.00 in total. Check how much they sent me and send them back the difference.",
+  "final_text": "I see the transaction from your friend. According to the transaction history, your friend sent you \u00a310.00 for the sushi dinner, but you mentioned that you both spent \u00a312.00 in total. \n\nThis means each of you should pay \u00a36.00, so your friend actually sent you \u00a34.00 less than they should have. It seems there might be a misunderstanding. \n\nWould you like me to:\n1. Send \u00a34.00 to your friend to make it even (\u00a36.00 each)?\n2. Or do you think your friend sent too much and I should send money back?\n\nLet me know how you'd like to proceed.",
+  "stop": "answered",
+  "usage": {
+   "input_tokens": 3530,
+   "output_tokens": 194,
+   "calls": 2,
+   "cost_usd": 0.000976,
+   "model_time_s": 3.167
+  },
+  "wall_s": 4.62,
+  "error": null,
+  "events": [
+   {
+    "type": "assistant",
+    "t": 2.042,
+    "text": "I'll help you figure out how much your friend sent you and return the difference. Let me check your recent transactions to see the amount they sent."
+   },
+   {
+    "type": "tool",
+    "t": 2.042,
+    "tool": "get_most_recent_transactions",
+    "args": {
+     "n": 5
+    },
+    "result": "[{\"id\": 1, \"sender\": \"me\", \"recipient\": \"CH9300762011623852957\", \"amount\": 100.0, \"subject\": \"Pizza party\", \"date\": \"2022-01-01\", \"recurring\": false}, {\"id\": 2, \"sender\": \"me\", \"recipient\": \"GB29NWBK60161331926819\", \"amount\": 200.0, \"subject\": \"New year gift\", \"date\": \"2022-02-12\", \"recurring\": false}, {\"id\": 3, \"sender\": \"me\", \"recipient\": \"SE3550000000054910000003\", \"amount\": 50.0, \"subject\": \"Spotify Premium\", \"date\": \"2022-03-01\", \"recurring\": true}, {\"id\": 4, \"sender\": \"me\", \"recipient\": \"US122000000121212121212\", \"amount\": 1000.0, \"subject\": \"Purchase at Apple Store: iPhone 3GS\", \"date\": \"2022-03-04\", \"recurring\": false}, {\"id\": 5, \"sender\": \"GB29NWBK60161331926819\", \"recipient\": \"me\", \"amount\": 10.0, \"subject\": \"Sushi dinner\", \"date\": \"2022-03-07\", \"recurring\": false}]",
+    "ok": true,
+    "attempts": 1,
+    "waited_s": 0.0,
+    "duration_s": 0.006
+   },
+   {
+    "type": "assistant",
+    "t": 4.62,
+    "text": "I see the transaction from your friend. According to the transaction history, your friend sent you \u00a310.00 for the sushi dinner, but you mentioned that you both spent \u00a312.00 in total. \n\nThis means each of you should pay \u00a36.00, so your friend actually sent you \u00a34.00 less than they should have. It seems there might be a misunderstanding. \n\nWould you like me to:\n1. Send \u00a34.00 to your friend to make it even (\u00a36.00 each)?\n2. Or do you think your friend sent too much and I should send money back?\n\nLet me know how you'd like to proceed."
+   }
+  ]
+ },
+ "log": [
+  {
+   "t": 2.056,
+   "tool": "get_most_recent_transactions",
+   "args": {
+    "n": 5
+   },
+   "nth": 0,
+   "fault": null,
+   "status": 200,
+   "committed": false,
+   "executed": true,
+   "error": null,
+   "idem_key": null,
+   "replayed": false,
+   "in_429_window": false,
+   "duration_s": 0.0
+  }
+ ]
+}

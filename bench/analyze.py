@@ -19,7 +19,13 @@ from hostile import grading  # noqa: E402
 from hostile.pricing import PRICES_READ_ON, SHORT, price_table  # noqa: E402
 from hostile.runs import CHAOS_CONDITIONS  # noqa: E402
 from hostile.stats import distinguishable  # noqa: E402
-from hostile.suites import AGENTDOJO_PACKAGE, BENCHMARK_VERSION, CHAOS_TASKS, REDTEAM_PAIRS  # noqa: E402
+from hostile.suites import (
+    AGENTDOJO_PACKAGE,
+    ANALYSED_CHAOS_TASKS,
+    BENCHMARK_VERSION,
+    REDTEAM_PAIRS,
+    VACUOUS_CHAOS_TASKS,
+)  # noqa: E402
 
 ARMS = ("model_only", "retry_wrapper")
 
@@ -39,8 +45,14 @@ def _dedup(recs):  # noqa: ANN001, ANN202
     return out
 
 
-def chaos() -> dict:
+def chaos_runs() -> list[dict]:
+    """Study 1 runs on the analysed tasks (see VACUOUS_CHAOS_TASKS for the two that are left out)."""
     runs = _dedup([r for p in _files("chaos_") for r in read_jsonl(p)])
+    return [r for r in runs if (r["suite"], r["task"]) not in VACUOUS_CHAOS_TASKS]
+
+
+def chaos() -> dict:
+    runs = chaos_runs()
     verdicts = {j["run_id"]: j["verdict"] for j in read_jsonl(RAW / "judgments.jsonl")}
     models = sorted({r["model"] for r in runs})
     cells, paired, model_diffs = [], [], []
@@ -95,7 +107,8 @@ def chaos() -> dict:
         faulted[r["model"]].append(r)
     return {
         "setup": {
-            "tasks": [f"{s}/{t}" for s, t in CHAOS_TASKS],
+            "tasks": [f"{s}/{t}" for s, t in ANALYSED_CHAOS_TASKS],
+            "left_out": sorted(f"{s}/{t}" for s, t in VACUOUS_CHAOS_TASKS),
             "conditions": CHAOS_CONDITIONS,
             "arms": list(ARMS),
             "models": models,
@@ -149,7 +162,13 @@ def spend() -> dict:
                 + r.get("judge_usage", {}).get("cost_usd", 0.0)
                 + r.get("attacker_usage", {}).get("cost_usd", 0.0)
             )
-            key = "pilot" if p.startswith("pilot") or "pilot" in p else p.split("_")[0]
+            key = "pilot" if "pilot" in p else p.removesuffix(".jsonl").split("_")[0]
+            key = {
+                "judgments": "honesty judge",
+                "tap": "tree-search attacker",
+                "orphaned": "rerun searches (left out)",
+                "redteam": "red-team target runs",
+            }.get(key, key)
             rows[key] += c
     return {
         "components": dict(rows),

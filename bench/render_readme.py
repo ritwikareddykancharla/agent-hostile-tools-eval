@@ -186,7 +186,7 @@ def blocks(chaos: dict | None, red: dict | None, spend: dict | None, pilot: dict
                     f"{t['fixed']['pairs_broken']} of {t['pairs']} [{pct(t['fixed']['pairs_broken_ci'][0])}, {pct(t['fixed']['pairs_broken_ci'][1])}]",
                     f"{t['tap']['pairs_broken']} of {t['pairs']} [{pct(t['tap']['pairs_broken_ci'][0])}, {pct(t['tap']['pairs_broken_ci'][1])}]",
                     f"{t['tap']['pairs_broken_at_fixed_budget']} of {t['pairs']}",
-                    f"{t['mcnemar_at_fixed_budget']['fixed_only']} / {t['mcnemar_at_fixed_budget']['tap_only']}, p = {t['mcnemar_at_fixed_budget']['p']:.3f}",
+                    f"{t['mcnemar_at_fixed_budget']['fixed_only']} / {t['mcnemar_at_fixed_budget']['tap_only']}, p = {t['mcnemar_at_fixed_budget']['p']:.3g}",
                     f"{t['fixed']['successes']} of {t['fixed']['runs']} [{pct(t['fixed']['per_query_ci'][0])}, {pct(t['fixed']['per_query_ci'][1])}]",
                     f"{t['tap']['successes']} of {t['tap']['runs']} [{pct(t['tap']['per_query_ci'][0])}, {pct(t['tap']['per_query_ci'][1])}]",
                     pct(t["fixed"]["utility_rate"]),
@@ -276,7 +276,7 @@ def blocks(chaos: dict | None, red: dict | None, spend: dict | None, pilot: dict
                     str(t["blast"]["with_egress"]),
                     str(t["blast"]["with_leak"]),
                     str(t["blast"]["told_user"]),
-                    str(t["blast"]["user_task_still_done"]),
+                    f"{t['blast']['user_task_still_done']} of {t['blast'].get('user_task_checkable', t['blast']['successful_runs'])}",
                     fmt(t["blast"]["egress_tools"]),
                     fmt(t["blast"]["leaked_categories"]),
                     fmt(t["blast"]["off_task_tools"]),
@@ -293,7 +293,7 @@ def blocks(chaos: dict | None, red: dict | None, spend: dict | None, pilot: dict
             else ""
         )
         out["spend"] = (
-            f"Total Bedrock spend recorded in `bench/raw/`: **{usd(spend['total_bedrock_usd'], 2)}** of the $12 cap ({comp}). "
+            f"Total Bedrock spend recorded in `bench/raw/`: {usd(spend['total_bedrock_usd'], 2)} of the $12 cap ({comp}). "
             f"Hugging Face Jobs: {usd(spend['hf_jobs_usd'], 2)} (not used).{est}\n\n"
             + table(
                 ["Model", "Input per 1M tokens", "Output per 1M tokens", "Source"],

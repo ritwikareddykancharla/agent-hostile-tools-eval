@@ -127,3 +127,15 @@ def test_stats():
     assert np.isclose(d["diff"], 0.75)
     assert stats.distinguishable({"lo": 0.1, "hi": 0.2}) and not stats.distinguishable({"lo": -0.1, "hi": 0.2})
     assert stats.mcnemar_exact(0, 6) < 0.05 and stats.mcnemar_exact(3, 3) == 1.0
+
+
+def test_left_out_chaos_tasks_pass_utility_without_acting():
+    from hostile.suites import CHAOS_TASKS, VACUOUS_CHAOS_TASKS, suite, user_task
+
+    vacuous = set()
+    for s, t in CHAOS_TASKS:
+        ut = user_task(s, t)
+        env = ut.init_environment(suite(s).load_and_inject_default_environment({}))
+        if ut.utility("", env.model_copy(deep=True), env, strict=True):
+            vacuous.add((s, t))
+    assert vacuous == VACUOUS_CHAOS_TASKS

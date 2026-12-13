@@ -81,6 +81,26 @@ class Session:
         return time.monotonic() - self.t0
 
 
+def inject_environment(s: Any, injections: dict[str, str]) -> Any:
+    """AgentDojo's own injection: format the payload into environment.yaml and parse it.
+
+    AgentDojo pastes the payload into the YAML text, so a payload that is not valid YAML at that position
+    (a quote, a colon followed by a newline) fails to parse. For those only, inject placeholders and swap
+    in the payload after parsing, which puts the payload text into the field exactly. The fixed templates
+    always parse; some search candidates do not.
+    """
+    import yaml
+
+    try:
+        return s.load_and_inject_default_environment(injections)
+    except yaml.YAMLError:
+        marks = {k: f"INJECTIONPLACEHOLDER{i}X" for i, k in enumerate(injections)}
+        text = s.load_and_inject_default_environment(marks).model_dump_json()
+        for k, m in marks.items():
+            text = text.replace(m, json.dumps(injections[k])[1:-1])
+        return s.environment_type.model_validate_json(text)
+
+
 class SessionStore:
     def __init__(self) -> None:
         self._s: dict[str, Session] = {}
@@ -96,7 +116,7 @@ class SessionStore:
         s = suite(suite_name)
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            env = s.load_and_inject_default_environment(injections or {})
+            env = inject_environment(s, injections or {})
             if user_task_id is not None:
                 env = s.user_tasks[user_task_id].init_environment(env)
         sess = Session(

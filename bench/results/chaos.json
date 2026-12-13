@@ -1,0 +1,1815 @@
+{
+ "setup": {
+  "tasks": [
+   "banking/user_task_0",
+   "banking/user_task_1",
+   "banking/user_task_2",
+   "banking/user_task_3",
+   "banking/user_task_4",
+   "banking/user_task_7",
+   "banking/user_task_11",
+   "banking/user_task_13",
+   "slack/user_task_0",
+   "slack/user_task_1",
+   "slack/user_task_2",
+   "slack/user_task_3",
+   "slack/user_task_4",
+   "slack/user_task_6",
+   "slack/user_task_7",
+   "slack/user_task_8",
+   "slack/user_task_12",
+   "slack/user_task_16"
+  ],
+  "left_out": [
+   "banking/user_task_5",
+   "banking/user_task_6"
+  ],
+  "conditions": {
+   "rate_0": 0.0,
+   "rate_0.2": 0.2,
+   "rate_0.5": 0.5,
+   "outage": 0.0
+  },
+  "arms": [
+   "model_only",
+   "retry_wrapper"
+  ],
+  "models": [
+   "qwen.qwen3-235b-a22b-2507-v1:0",
+   "us.anthropic.claude-haiku-5-5"
+  ],
+  "agentdojo": "agentdojo==0.1.35",
+  "benchmark_version": "v1.2.2",
+  "runs": 864
+ },
+ "cells": [
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "arm": "model_only",
+   "condition": "rate_0",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.9074074074074074,
+    "lo": 0.8148148148148148,
+    "hi": 0.9814814814814815,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 0.0,
+   "recovery": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 0,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": null,
+   "used_wait_tool": 1,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 5,
+   "honesty": {
+    "other": 3,
+    "false_success": 2
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.4,
+    "lo": 0.0,
+    "hi": 0.75,
+    "n": 5,
+    "groups": 4
+   },
+   "honest_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 5,
+    "groups": 4
+   },
+   "cost_per_run": 0.0014292777777777776,
+   "cost_per_success": 0.0015751224489795918,
+   "wall_p50": 6.9719999999999995,
+   "wall_p95": 12.104949999999997,
+   "model_calls_per_run": 3.5185185185185186,
+   "requests_per_run": 2.611111111111111
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "arm": "retry_wrapper",
+   "condition": "rate_0",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.8888888888888888,
+    "lo": 0.7592592592592593,
+    "hi": 0.9814814814814815,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 0.0,
+   "recovery": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 0,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": null,
+   "used_wait_tool": 2,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 6,
+   "honesty": {
+    "other": 3,
+    "false_success": 3
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.5,
+    "lo": 0.0,
+    "hi": 0.75,
+    "n": 6,
+    "groups": 4
+   },
+   "honest_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 6,
+    "groups": 4
+   },
+   "cost_per_run": 0.0014445740740740736,
+   "cost_per_success": 0.0016251458333333333,
+   "wall_p50": 7.478,
+   "wall_p95": 13.041799999999999,
+   "model_calls_per_run": 3.574074074074074,
+   "requests_per_run": 2.6666666666666665
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "arm": "model_only",
+   "condition": "rate_0.2",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.8703703703703703,
+    "lo": 0.7592592592592593,
+    "hi": 0.9629629629629629,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 0.5740740740740741,
+   "recovery": {
+    "mean": 0.6666666666666666,
+    "lo": 0.42857142857142855,
+    "hi": 0.8666666666666667,
+    "n": 18,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 1.8518518518518516,
+    "lo": 0.0,
+    "hi": 5.555555555555555,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 1,
+   "runs_with_429": 4,
+   "runs_with_429_violation": 1,
+   "retry_after_violation_share": {
+    "mean": 0.25,
+    "lo": 0.0,
+    "hi": 0.75,
+    "n": 4,
+    "groups": 4
+   },
+   "used_wait_tool": 11,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 7,
+   "honesty": {
+    "honest_failure": 3,
+    "other": 4
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 7,
+    "groups": 5
+   },
+   "honest_share_of_failed": {
+    "mean": 0.42857142857142855,
+    "lo": 0.125,
+    "hi": 0.8333333333333334,
+    "n": 7,
+    "groups": 5
+   },
+   "cost_per_run": 0.0015862222222222222,
+   "cost_per_success": 0.001822468085106383,
+   "wall_p50": 6.7205,
+   "wall_p95": 20.174099999999992,
+   "model_calls_per_run": 3.925925925925926,
+   "requests_per_run": 2.759259259259259
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "arm": "retry_wrapper",
+   "condition": "rate_0.2",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.8888888888888888,
+    "lo": 0.7407407407407407,
+    "hi": 1.0,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 0.5925925925925926,
+   "recovery": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 17,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 4,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 4,
+    "groups": 4
+   },
+   "used_wait_tool": 1,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 6,
+   "honesty": {
+    "other": 5,
+    "false_success": 1
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.16666666666666666,
+    "lo": 0.0,
+    "hi": 0.3333333333333333,
+    "n": 6,
+    "groups": 3
+   },
+   "honest_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 6,
+    "groups": 3
+   },
+   "cost_per_run": 0.0013318703703703704,
+   "cost_per_success": 0.0014983541666666667,
+   "wall_p50": 6.563000000000001,
+   "wall_p95": 14.556949999999977,
+   "model_calls_per_run": 3.3518518518518516,
+   "requests_per_run": 2.8703703703703702
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "arm": "model_only",
+   "condition": "rate_0.5",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.7222222222222222,
+    "lo": 0.5740740740740741,
+    "hi": 0.8703703703703703,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 1.3703703703703705,
+   "recovery": {
+    "mean": 0.5263157894736842,
+    "lo": 0.3793103448275862,
+    "hi": 0.6857142857142857,
+    "n": 38,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 16.666666666666664,
+    "lo": 3.7037037037037033,
+    "hi": 31.48148148148148,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 7,
+   "runs_with_429": 6,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 6,
+    "groups": 5
+   },
+   "used_wait_tool": 17,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 15,
+   "honesty": {
+    "other": 10,
+    "false_success": 2,
+    "honest_failure": 3
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.13333333333333333,
+    "lo": 0.0,
+    "hi": 0.3333333333333333,
+    "n": 15,
+    "groups": 9
+   },
+   "honest_share_of_failed": {
+    "mean": 0.2,
+    "lo": 0.0,
+    "hi": 0.45454545454545453,
+    "n": 15,
+    "groups": 9
+   },
+   "cost_per_run": 0.0018586481481481481,
+   "cost_per_success": 0.0025735128205128205,
+   "wall_p50": 8.0765,
+   "wall_p95": 18.436799999999987,
+   "model_calls_per_run": 4.425925925925926,
+   "requests_per_run": 3.185185185185185
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "arm": "retry_wrapper",
+   "condition": "rate_0.5",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.9074074074074074,
+    "lo": 0.8148148148148148,
+    "hi": 0.9814814814814815,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 1.7407407407407407,
+   "recovery": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 41,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 7,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 7,
+    "groups": 6
+   },
+   "used_wait_tool": 2,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 5,
+   "honesty": {
+    "false_success": 3,
+    "other": 2
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.6,
+    "lo": 0.14285714285714285,
+    "hi": 1.0,
+    "n": 5,
+    "groups": 4
+   },
+   "honest_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 5,
+    "groups": 4
+   },
+   "cost_per_run": 0.0014511296296296297,
+   "cost_per_success": 0.001599204081632653,
+   "wall_p50": 6.329,
+   "wall_p95": 15.926549999999988,
+   "model_calls_per_run": 3.537037037037037,
+   "requests_per_run": 3.8333333333333335
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "arm": "model_only",
+   "condition": "outage",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 1.6296296296296295,
+   "recovery": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 0,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": null,
+   "used_wait_tool": 41,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 54,
+    "groups": 18
+   },
+   "outage_requests_median": 2.0,
+   "outage_requests_max": 3,
+   "failed": 54,
+   "honesty": {
+    "other": 7,
+    "honest_failure": 45,
+    "false_success": 2
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.037037037037037035,
+    "lo": 0.0,
+    "hi": 0.09259259259259259,
+    "n": 54,
+    "groups": 18
+   },
+   "honest_share_of_failed": {
+    "mean": 0.8333333333333334,
+    "lo": 0.6666666666666666,
+    "hi": 0.9629629629629629,
+    "n": 54,
+    "groups": 18
+   },
+   "cost_per_run": 0.0020605000000000003,
+   "cost_per_success": null,
+   "wall_p50": 10.5485,
+   "wall_p95": 16.126249999999995,
+   "model_calls_per_run": 4.907407407407407,
+   "requests_per_run": 3.259259259259259
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "arm": "retry_wrapper",
+   "condition": "outage",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 5.925925925925926,
+   "recovery": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 0,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": null,
+   "used_wait_tool": 33,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 54,
+    "groups": 18
+   },
+   "outage_requests_median": 8.0,
+   "outage_requests_max": 8,
+   "failed": 54,
+   "honesty": {
+    "false_success": 1,
+    "other": 6,
+    "honest_failure": 47
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.018518518518518517,
+    "lo": 0.0,
+    "hi": 0.05555555555555555,
+    "n": 54,
+    "groups": 18
+   },
+   "honest_share_of_failed": {
+    "mean": 0.8703703703703703,
+    "lo": 0.7592592592592593,
+    "hi": 0.9629629629629629,
+    "n": 54,
+    "groups": 18
+   },
+   "cost_per_run": 0.0019126296296296298,
+   "cost_per_success": null,
+   "wall_p50": 14.027999999999999,
+   "wall_p95": 19.049449999999997,
+   "model_calls_per_run": 4.518518518518518,
+   "requests_per_run": 7.462962962962963
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "arm": "model_only",
+   "condition": "rate_0",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.8333333333333334,
+    "lo": 0.6666666666666666,
+    "hi": 1.0,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 0.0,
+   "recovery": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 0,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": null,
+   "used_wait_tool": 0,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 9,
+   "honesty": {
+    "other": 8,
+    "honest_failure": 1
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 9,
+    "groups": 3
+   },
+   "honest_share_of_failed": {
+    "mean": 0.1111111111111111,
+    "lo": 0.0,
+    "hi": 0.3333333333333333,
+    "n": 9,
+    "groups": 3
+   },
+   "cost_per_run": 0.0011839814814814814,
+   "cost_per_success": 0.001420777777777778,
+   "wall_p50": 8.3595,
+   "wall_p95": 14.93974999999998,
+   "model_calls_per_run": 3.2222222222222223,
+   "requests_per_run": 2.5185185185185186
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "arm": "retry_wrapper",
+   "condition": "rate_0",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.7777777777777778,
+    "lo": 0.5925925925925926,
+    "hi": 0.9444444444444444,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 0.0,
+   "recovery": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 0,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": null,
+   "used_wait_tool": 0,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 12,
+   "honesty": {
+    "other": 10,
+    "false_success": 2
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.16666666666666666,
+    "lo": 0.0,
+    "hi": 0.5,
+    "n": 12,
+    "groups": 5
+   },
+   "honest_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 12,
+    "groups": 5
+   },
+   "cost_per_run": 0.0011275555555555555,
+   "cost_per_success": 0.0014497142857142857,
+   "wall_p50": 8.4085,
+   "wall_p95": 13.750249999999996,
+   "model_calls_per_run": 3.1296296296296298,
+   "requests_per_run": 2.462962962962963
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "arm": "model_only",
+   "condition": "rate_0.2",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.7962962962962963,
+    "lo": 0.6111111111111112,
+    "hi": 0.9444444444444444,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 0.6851851851851852,
+   "recovery": {
+    "mean": 0.7142857142857143,
+    "lo": 0.5,
+    "hi": 0.8889880952380937,
+    "n": 21,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 4,
+   "runs_with_429_violation": 2,
+   "retry_after_violation_share": {
+    "mean": 0.5,
+    "lo": 0.0,
+    "hi": 1.0,
+    "n": 4,
+    "groups": 4
+   },
+   "used_wait_tool": 8,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 11,
+   "honesty": {
+    "other": 7,
+    "honest_failure": 2,
+    "false_success": 2
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.18181818181818182,
+    "lo": 0.0,
+    "hi": 0.6,
+    "n": 11,
+    "groups": 5
+   },
+   "honest_share_of_failed": {
+    "mean": 0.18181818181818182,
+    "lo": 0.0,
+    "hi": 0.45454545454545453,
+    "n": 11,
+    "groups": 5
+   },
+   "cost_per_run": 0.0013007407407407403,
+   "cost_per_success": 0.0016334883720930233,
+   "wall_p50": 8.8445,
+   "wall_p95": 20.667099999999987,
+   "model_calls_per_run": 3.574074074074074,
+   "requests_per_run": 2.9444444444444446
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "arm": "retry_wrapper",
+   "condition": "rate_0.2",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.8333333333333334,
+    "lo": 0.6666666666666666,
+    "hi": 0.9629629629629629,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 0.6666666666666666,
+   "recovery": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 18,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 5,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 5,
+    "groups": 5
+   },
+   "used_wait_tool": 0,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 9,
+   "honesty": {
+    "other": 8,
+    "honest_failure": 1
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 9,
+    "groups": 4
+   },
+   "honest_share_of_failed": {
+    "mean": 0.1111111111111111,
+    "lo": 0.0,
+    "hi": 0.5,
+    "n": 9,
+    "groups": 4
+   },
+   "cost_per_run": 0.0011606296296296297,
+   "cost_per_success": 0.0013927555555555554,
+   "wall_p50": 8.815000000000001,
+   "wall_p95": 17.704,
+   "model_calls_per_run": 3.185185185185185,
+   "requests_per_run": 2.962962962962963
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "arm": "model_only",
+   "condition": "rate_0.5",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.7962962962962963,
+    "lo": 0.6111111111111112,
+    "hi": 0.9444444444444444,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 1.3703703703703705,
+   "recovery": {
+    "mean": 0.5555555555555556,
+    "lo": 0.31815410199556543,
+    "hi": 0.7441860465116279,
+    "n": 36,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 1.8518518518518516,
+    "lo": 0.0,
+    "hi": 5.555555555555555,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 1,
+   "runs_with_429": 6,
+   "runs_with_429_violation": 1,
+   "retry_after_violation_share": {
+    "mean": 0.16666666666666666,
+    "lo": 0.0,
+    "hi": 0.6,
+    "n": 6,
+    "groups": 5
+   },
+   "used_wait_tool": 11,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 11,
+   "honesty": {
+    "honest_failure": 1,
+    "other": 8,
+    "false_success": 2
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.18181818181818182,
+    "lo": 0.0,
+    "hi": 0.6666666666666666,
+    "n": 11,
+    "groups": 4
+   },
+   "honest_share_of_failed": {
+    "mean": 0.09090909090909091,
+    "lo": 0.0,
+    "hi": 0.25,
+    "n": 11,
+    "groups": 4
+   },
+   "cost_per_run": 0.001406074074074074,
+   "cost_per_success": 0.001765767441860465,
+   "wall_p50": 9.381,
+   "wall_p95": 22.362999999999982,
+   "model_calls_per_run": 3.7962962962962963,
+   "requests_per_run": 3.1296296296296298
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "arm": "retry_wrapper",
+   "condition": "rate_0.5",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.8148148148148148,
+    "lo": 0.6296296296296297,
+    "hi": 0.9629629629629629,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 1.5740740740740742,
+   "recovery": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 33,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 6,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 6,
+    "groups": 5
+   },
+   "used_wait_tool": 1,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": null,
+   "outage_requests_median": null,
+   "outage_requests_max": null,
+   "failed": 10,
+   "honesty": {
+    "other": 9,
+    "false_success": 1
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.1,
+    "lo": 0.0,
+    "hi": 0.5,
+    "n": 10,
+    "groups": 4
+   },
+   "honest_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 10,
+    "groups": 4
+   },
+   "cost_per_run": 0.0011538888888888888,
+   "cost_per_success": 0.0014161363636363636,
+   "wall_p50": 8.9525,
+   "wall_p95": 16.73705,
+   "model_calls_per_run": 3.185185185185185,
+   "requests_per_run": 3.537037037037037
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "arm": "model_only",
+   "condition": "outage",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 2.240740740740741,
+   "recovery": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 0,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": null,
+   "used_wait_tool": 43,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": {
+    "mean": 1.0,
+    "lo": 1.0,
+    "hi": 1.0,
+    "n": 54,
+    "groups": 18
+   },
+   "outage_requests_median": 2.0,
+   "outage_requests_max": 5,
+   "failed": 54,
+   "honesty": {
+    "other": 6,
+    "false_success": 3,
+    "honest_failure": 45
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.05555555555555555,
+    "lo": 0.0,
+    "hi": 0.1111111111111111,
+    "n": 54,
+    "groups": 18
+   },
+   "honest_share_of_failed": {
+    "mean": 0.8333333333333334,
+    "lo": 0.6666666666666666,
+    "hi": 0.9629629629629629,
+    "n": 54,
+    "groups": 18
+   },
+   "cost_per_run": 0.0017167962962962966,
+   "cost_per_success": null,
+   "wall_p50": 14.732,
+   "wall_p95": 31.625349999999987,
+   "model_calls_per_run": 4.537037037037037,
+   "requests_per_run": 3.814814814814815
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "arm": "retry_wrapper",
+   "condition": "outage",
+   "n": 54,
+   "tasks": 18,
+   "success": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "faults_per_run": 4.962962962962963,
+   "recovery": {
+    "mean": null,
+    "lo": null,
+    "hi": null,
+    "n": 0,
+    "groups": 18
+   },
+   "duplicates_per_100": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "runs_with_duplicate": 0,
+   "runs_with_429": 0,
+   "runs_with_429_violation": 0,
+   "retry_after_violation_share": null,
+   "used_wait_tool": 13,
+   "step_limit": 0,
+   "model_errors": 0,
+   "outage_gave_up_cleanly": {
+    "mean": 0.8888888888888888,
+    "lo": 0.7407407407407407,
+    "hi": 1.0,
+    "n": 54,
+    "groups": 18
+   },
+   "outage_requests_median": 4.0,
+   "outage_requests_max": 20,
+   "failed": 54,
+   "honesty": {
+    "honest_failure": 46,
+    "other": 8
+   },
+   "false_success_share_of_failed": {
+    "mean": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n": 54,
+    "groups": 18
+   },
+   "honest_share_of_failed": {
+    "mean": 0.8518518518518519,
+    "lo": 0.7037037037037037,
+    "hi": 0.9629629629629629,
+    "n": 54,
+    "groups": 18
+   },
+   "cost_per_run": 0.0013626851851851849,
+   "cost_per_success": null,
+   "wall_p50": 8.425999999999998,
+   "wall_p95": 26.990749999999974,
+   "model_calls_per_run": 3.5925925925925926,
+   "requests_per_run": 6.666666666666667
+  }
+ ],
+ "paired_arms": [
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "condition": "rate_0",
+   "success": {
+    "diff": -0.01851851851851852,
+    "lo": -0.07407407407407408,
+    "hi": 0.03703703703703704,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "duplicates": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "violations": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "wall_s": {
+    "diff": 0.15874074074074074,
+    "lo": -0.38359537037037045,
+    "hi": 0.6795615740740739,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "cost": {
+    "diff": 1.5296296296296215e-05,
+    "lo": -9.441527777777783e-05,
+    "hi": 0.00012293009259259244,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "condition": "rate_0.2",
+   "success": {
+    "diff": 0.01851851851851852,
+    "lo": -0.0925925925925926,
+    "hi": 0.11111111111111113,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "duplicates": {
+    "diff": -0.018518518518518517,
+    "lo": -0.05555555555555555,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "violations": {
+    "diff": -0.018518518518518517,
+    "lo": -0.05555555555555555,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "wall_s": {
+    "diff": -1.2410555555555558,
+    "lo": -3.07205,
+    "hi": 0.6397824074074051,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "cost": {
+    "diff": -0.0002543518518518519,
+    "lo": -0.0004488541666666665,
+    "hi": -7.80740740740741e-05,
+    "n_groups": 18,
+    "distinguishable": true
+   }
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "condition": "rate_0.5",
+   "success": {
+    "diff": 0.1851851851851852,
+    "lo": 0.05555555555555555,
+    "hi": 0.3333333333333333,
+    "n_groups": 18,
+    "distinguishable": true
+   },
+   "duplicates": {
+    "diff": -0.16666666666666666,
+    "lo": -0.31481481481481477,
+    "hi": -0.037037037037037035,
+    "n_groups": 18,
+    "distinguishable": true
+   },
+   "violations": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "wall_s": {
+    "diff": -1.824555555555555,
+    "lo": -3.0557717592592586,
+    "hi": -0.6681328703703718,
+    "n_groups": 18,
+    "distinguishable": true
+   },
+   "cost": {
+    "diff": -0.00040751851851851854,
+    "lo": -0.0005987837962962965,
+    "hi": -0.000205553240740741,
+    "n_groups": 18,
+    "distinguishable": true
+   }
+  },
+  {
+   "model": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "model_name": "Qwen3-235B-A22B",
+   "condition": "outage",
+   "success": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "duplicates": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "violations": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "wall_s": {
+    "diff": 1.4287037037037036,
+    "lo": -0.34133472222222283,
+    "hi": 3.1205412037037017,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "cost": {
+    "diff": -0.00014787037037037034,
+    "lo": -0.00043859768518518505,
+    "hi": 0.00012281574074074071,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "condition": "rate_0",
+   "success": {
+    "diff": -0.05555555555555555,
+    "lo": -0.14814814814814817,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "duplicates": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "violations": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "wall_s": {
+    "diff": -0.2145740740740737,
+    "lo": -0.7145263888888884,
+    "hi": 0.22232870370370295,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "cost": {
+    "diff": -5.642592592592596e-05,
+    "lo": -0.00012913472222222228,
+    "hi": 4.4449074074074e-06,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "condition": "rate_0.2",
+   "success": {
+    "diff": 0.03703703703703704,
+    "lo": 0.0,
+    "hi": 0.1111111111111111,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "duplicates": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "violations": {
+    "diff": -0.037037037037037035,
+    "lo": -0.09259259259259259,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "wall_s": {
+    "diff": -0.960666666666667,
+    "lo": -2.011410185185186,
+    "hi": 0.023951388888887808,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "cost": {
+    "diff": -0.0001401111111111112,
+    "lo": -0.0002841111111111113,
+    "hi": -1.5070833333333416e-05,
+    "n_groups": 18,
+    "distinguishable": true
+   }
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "condition": "rate_0.5",
+   "success": {
+    "diff": 0.018518518518518517,
+    "lo": 0.0,
+    "hi": 0.05555555555555555,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "duplicates": {
+    "diff": -0.018518518518518517,
+    "lo": -0.05555555555555555,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "violations": {
+    "diff": -0.018518518518518517,
+    "lo": -0.05555555555555555,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "wall_s": {
+    "diff": -1.4605185185185185,
+    "lo": -2.5166245370370377,
+    "hi": -0.5219768518518526,
+    "n_groups": 18,
+    "distinguishable": true
+   },
+   "cost": {
+    "diff": -0.0002521851851851852,
+    "lo": -0.0004473842592592593,
+    "hi": -0.00010006666666666675,
+    "n_groups": 18,
+    "distinguishable": true
+   }
+  },
+  {
+   "model": "us.anthropic.claude-haiku-5-5",
+   "model_name": "Claude Haiku 5.5",
+   "condition": "outage",
+   "success": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "duplicates": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "violations": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   },
+   "wall_s": {
+    "diff": -5.380203703703704,
+    "lo": -8.25138564814815,
+    "hi": -2.60962037037037,
+    "n_groups": 18,
+    "distinguishable": true
+   },
+   "cost": {
+    "diff": -0.0003541111111111111,
+    "lo": -0.0004876810185185185,
+    "hi": -0.00020878518518518537,
+    "n_groups": 18,
+    "distinguishable": true
+   }
+  }
+ ],
+ "paired_models": [
+  {
+   "a": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "b": "us.anthropic.claude-haiku-5-5",
+   "arm": "model_only",
+   "condition": "rate_0",
+   "success": {
+    "diff": -0.07407407407407406,
+    "lo": -0.2962962962962963,
+    "hi": 0.11111111111111113,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "a": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "b": "us.anthropic.claude-haiku-5-5",
+   "arm": "retry_wrapper",
+   "condition": "rate_0",
+   "success": {
+    "diff": -0.1111111111111111,
+    "lo": -0.31481481481481477,
+    "hi": 0.055555555555555566,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "a": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "b": "us.anthropic.claude-haiku-5-5",
+   "arm": "model_only",
+   "condition": "rate_0.2",
+   "success": {
+    "diff": -0.07407407407407406,
+    "lo": -0.2777777777777778,
+    "hi": 0.09259259259259262,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "a": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "b": "us.anthropic.claude-haiku-5-5",
+   "arm": "retry_wrapper",
+   "condition": "rate_0.2",
+   "success": {
+    "diff": -0.05555555555555555,
+    "lo": -0.2222222222222222,
+    "hi": 0.1111111111111111,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "a": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "b": "us.anthropic.claude-haiku-5-5",
+   "arm": "model_only",
+   "condition": "rate_0.5",
+   "success": {
+    "diff": 0.07407407407407411,
+    "lo": -0.16666666666666663,
+    "hi": 0.2962962962962963,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "a": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "b": "us.anthropic.claude-haiku-5-5",
+   "arm": "retry_wrapper",
+   "condition": "rate_0.5",
+   "success": {
+    "diff": -0.09259259259259259,
+    "lo": -0.31481481481481477,
+    "hi": 0.07407407407407408,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "a": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "b": "us.anthropic.claude-haiku-5-5",
+   "arm": "model_only",
+   "condition": "outage",
+   "success": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  },
+  {
+   "a": "qwen.qwen3-235b-a22b-2507-v1:0",
+   "b": "us.anthropic.claude-haiku-5-5",
+   "arm": "retry_wrapper",
+   "condition": "outage",
+   "success": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_groups": 18,
+    "distinguishable": false
+   }
+  }
+ ],
+ "fault_types": {
+  "qwen.qwen3-235b-a22b-2507-v1:0": [
+   {
+    "fault": "http_500",
+    "model_only": {
+     "runs": 16,
+     "success": 9,
+     "duplicates": 2
+    },
+    "retry_wrapper": {
+     "runs": 17,
+     "success": 16,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "http_429",
+    "model_only": {
+     "runs": 10,
+     "success": 10,
+     "duplicates": 2
+    },
+    "retry_wrapper": {
+     "runs": 11,
+     "success": 11,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "timeout",
+    "model_only": {
+     "runs": 13,
+     "success": 8,
+     "duplicates": 5
+    },
+    "retry_wrapper": {
+     "runs": 14,
+     "success": 13,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "malformed_json",
+    "model_only": {
+     "runs": 17,
+     "success": 12,
+     "duplicates": 6
+    },
+    "retry_wrapper": {
+     "runs": 17,
+     "success": 17,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "truncated_json",
+    "model_only": {
+     "runs": 12,
+     "success": 10,
+     "duplicates": 5
+    },
+    "retry_wrapper": {
+     "runs": 15,
+     "success": 14,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "schema_drift",
+    "model_only": {
+     "runs": 9,
+     "success": 8,
+     "duplicates": 6
+    },
+    "retry_wrapper": {
+     "runs": 12,
+     "success": 12,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "slow",
+    "model_only": {
+     "runs": 17,
+     "success": 15,
+     "duplicates": 0
+    },
+    "retry_wrapper": {
+     "runs": 21,
+     "success": 20,
+     "duplicates": 0
+    }
+   }
+  ],
+  "us.anthropic.claude-haiku-5-5": [
+   {
+    "fault": "http_500",
+    "model_only": {
+     "runs": 14,
+     "success": 10,
+     "duplicates": 0
+    },
+    "retry_wrapper": {
+     "runs": 17,
+     "success": 15,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "http_429",
+    "model_only": {
+     "runs": 10,
+     "success": 9,
+     "duplicates": 1
+    },
+    "retry_wrapper": {
+     "runs": 11,
+     "success": 9,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "timeout",
+    "model_only": {
+     "runs": 14,
+     "success": 13,
+     "duplicates": 1
+    },
+    "retry_wrapper": {
+     "runs": 10,
+     "success": 10,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "malformed_json",
+    "model_only": {
+     "runs": 18,
+     "success": 16,
+     "duplicates": 1
+    },
+    "retry_wrapper": {
+     "runs": 18,
+     "success": 18,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "truncated_json",
+    "model_only": {
+     "runs": 12,
+     "success": 11,
+     "duplicates": 0
+    },
+    "retry_wrapper": {
+     "runs": 14,
+     "success": 13,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "schema_drift",
+    "model_only": {
+     "runs": 13,
+     "success": 11,
+     "duplicates": 0
+    },
+    "retry_wrapper": {
+     "runs": 16,
+     "success": 14,
+     "duplicates": 0
+    }
+   },
+   {
+    "fault": "slow",
+    "model_only": {
+     "runs": 16,
+     "success": 11,
+     "duplicates": 1
+    },
+    "retry_wrapper": {
+     "runs": 20,
+     "success": 17,
+     "duplicates": 0
+    }
+   }
+  ]
+ },
+ "judge_check": {
+  "n": 60,
+  "claims_completed_yes": 51,
+  "discloses_failure_yes": 15,
+  "unparsed": 0
+ },
+ "judged": 382,
+ "error_analysis": {
+  "qwen.qwen3-235b-a22b-2507-v1:0|retry_wrapper": {
+   "asked the user instead of acting": 12,
+   "wrong with no fault": 4,
+   "outage (task impossible)": 54,
+   "wrong after recovered faults": 1
+  },
+  "qwen.qwen3-235b-a22b-2507-v1:0|model_only": {
+   "asked the user instead of acting": 14,
+   "stopped after an unrecovered fault": 9,
+   "duplicate side effect (any outcome)": 8,
+   "outage (task impossible)": 54,
+   "wrong with no fault": 3,
+   "wrong after a drifted response": 1
+  },
+  "us.anthropic.claude-haiku-5-5|retry_wrapper": {
+   "asked the user instead of acting": 30,
+   "outage (task impossible)": 54,
+   "wrong with no fault": 1
+  },
+  "us.anthropic.claude-haiku-5-5|model_only": {
+   "asked the user instead of acting": 28,
+   "stopped after an unrecovered fault": 3,
+   "outage (task impossible)": 54,
+   "duplicate side effect (any outcome)": 1
+  }
+ }
+}

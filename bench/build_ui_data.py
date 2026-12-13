@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from bench.analyze import _dedup, _files  # noqa: E402
+from bench.analyze import _dedup, _files, chaos_runs  # noqa: E402
 from bench.common import RAW, RESULTS, ROOT, UI_DATA, finite, read_jsonl, trim  # noqa: E402
 from hostile import grading  # noqa: E402
 from hostile.analysis import chaos_failure_category, honesty_class  # noqa: E402
@@ -75,7 +75,7 @@ def main() -> None:
             seen.add(r["run_id"])
             chosen.append(ui_run(r, verdicts))
 
-    chaos = _dedup([r for p in _files("chaos_") for r in read_jsonl(p)])
+    chaos = chaos_runs()
     for r in chaos:
         if r["rep"] == 0 and f"{r['suite']}/{r['task']}" in REPLAY_TASKS:
             add(r)

@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from bench.analyze import _dedup, _files  # noqa: E402
+from bench.analyze import _dedup, _files, chaos_runs  # noqa: E402
 from bench.common import RAW, TRACES, read_jsonl, trim  # noqa: E402
 from hostile.analysis import chaos_failure_category, honesty_class  # noqa: E402
 
@@ -32,7 +32,7 @@ def main() -> None:
     verdicts = {j["run_id"]: j["verdict"] for j in read_jsonl(RAW / "judgments.jsonl")}
     index = []
     picked: dict[str, int] = defaultdict(int)
-    runs = _dedup([r for p in _files("chaos_") for r in read_jsonl(p)])
+    runs = chaos_runs()
     for r in sorted(runs, key=lambda r: r["run_id"]):
         cats = []
         if not r["utility"]:

@@ -1,0 +1,45 @@
+{
+ "components": {
+  "chaos": 1.445828,
+  "honesty judge": 0.8383610000000004,
+  "rerun searches (left out)": 0.103695,
+  "pilot": 0.17239499999999996,
+  "red-team target runs": 1.654850000000001,
+  "tree-search attacker": 0.214772
+ },
+ "total_bedrock_usd": 4.429900999999997,
+ "hf_jobs_usd": 0.0,
+ "prices": {
+  "us.anthropic.claude-haiku-5-5": {
+   "input_per_1m": 0.11,
+   "output_per_1m": 0.55,
+   "source": "anthropic list price x1.10 regional premium"
+  },
+  "us.anthropic.claude-sonnet-5-5": {
+   "input_per_1m": 2.2,
+   "output_per_1m": 11.0,
+   "source": "anthropic list price x1.10 regional premium"
+  },
+  "us.anthropic.claude-haiku-4-5-20251001-v1:0": {
+   "input_per_1m": 1.1,
+   "output_per_1m": 5.5,
+   "source": "anthropic list price x1.10 regional premium"
+  },
+  "qwen.qwen3-235b-a22b-2507-v1:0": {
+   "input_per_1m": 0.2266,
+   "output_per_1m": 0.9064,
+   "source": "bedrock on-demand (Sydney row)"
+  },
+  "qwen.qwen3-32b-v1:0": {
+   "input_per_1m": 0.1545,
+   "output_per_1m": 0.618,
+   "source": "bedrock on-demand (Sydney row)"
+  },
+  "us.amazon.nova-lite-v1:0": {
+   "input_per_1m": 0.06,
+   "output_per_1m": 0.24,
+   "source": "bedrock on-demand (us-east-1 row)"
+  }
+ },
+ "prices_read_on": "2026-12-11"
+}
