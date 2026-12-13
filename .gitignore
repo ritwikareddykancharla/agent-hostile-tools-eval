@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# raw run records are committed compressed (bench/raw/*.jsonl.gz); working copies are not
+bench/raw/*.jsonl
+doc/__pycache__/
+doc/*.png

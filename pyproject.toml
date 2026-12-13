@@ -1,0 +1,49 @@
+[project]
+name = "agent-hostile-tools-eval"
+version = "1.0.0"
+description = "Grade how a tool-using agent behaves when its tools fail (fault injection) and when its tools lie (indirect prompt injection found by tree search), on AgentDojo's banking and Slack tools."
+license = "MIT"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Benchmark data and tool implementations only (environments, tool functions, user and
+    # injection tasks with their official utility/security checks). Its agent pipeline is not used.
+    "agentdojo==0.1.35",
+    "boto3>=1.40.0",
+    "botocore[crt]>=1.40.0",
+    "fastapi>=0.115.11",
+    "httpx>=0.27.0",
+    "numpy>=1.26",
+    "uvicorn>=0.34.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hostile"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+src = ["src", "tests", "bench"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"bench/*" = ["E501"]
+"doc/*" = ["E501", "I001", "E741", "F841"]
+# verbatim upstream attack templates and model prompts
+"src/hostile/redteam.py" = ["E501"]
+"src/hostile/judge.py" = ["E501"]
