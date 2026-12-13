@@ -1,12 +1,16 @@
 # Bedrock targets need AWS credentials with Bedrock access in us-west-2, for example
 #   export AWS_PROFILE=<profile> AWS_REGION=us-west-2
-.PHONY: setup test lint bench-pilot bench report serve diagram
+.PHONY: setup verify-data test lint bench-pilot bench report serve diagram
 
 CHAOS_MODELS = us.anthropic.claude-haiku-5-5 qwen.qwen3-235b-a22b-2507-v1:0
 TARGETS = us.anthropic.claude-haiku-5-5 qwen.qwen3-235b-a22b-2507-v1:0
 
 setup:            ## install the package (agentdojo 0.1.35 pinned in uv.lock with hashes) and dev tools
 	uv sync
+	uv run python bench/verify_data.py
+
+verify-data:      ## sha256 of the AgentDojo banking and Slack files against bench/agentdojo_digests.json
+	uv run python bench/verify_data.py
 
 test:             ## unit and integration tests, offline (scripted model, real localhost HTTP)
 	uv run pytest -q

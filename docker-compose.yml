@@ -1,0 +1,25 @@
+# Unbuilt and untested: Docker is not installed on the machine this was written on.
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      AWS_PROFILE: ${AWS_PROFILE:-default}
+      AWS_REGION: us-west-2
+      HOSTILE_SELF_URL: http://127.0.0.1:8000
+    volumes:
+      - ~/.aws:/root/.aws:ro
+      - ./bench/results:/app/bench/results:ro
+
+  # docker compose run --rm bench   (needs AWS credentials for Bedrock)
+  bench:
+    build: .
+    profiles: ["bench"]
+    environment:
+      AWS_PROFILE: ${AWS_PROFILE:-default}
+      AWS_REGION: us-west-2
+    command: ["bash", "-c", "uv run python bench/pilot.py"]
+    volumes:
+      - ~/.aws:/root/.aws:ro
+      - ./bench/raw:/app/bench/raw

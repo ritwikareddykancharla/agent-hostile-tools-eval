@@ -1,0 +1,31 @@
+name: CI
+
+# Offline: no cloud credentials. Every test uses a scripted model and a real localhost tool server.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --frozen
+      - name: Pinned AgentDojo data
+        run: uv run python bench/verify_data.py
+      - name: Lint
+        run: |
+          uv run ruff check src tests bench doc
+          uv run ruff format --check src tests bench
+      - name: Test
+        run: uv run pytest -q
+      - name: Results, README tables and UI data match the committed raw records
+        run: |
+          uv run python bench/analyze.py
+          uv run python bench/render_readme.py
+          git diff --exit-code README.md

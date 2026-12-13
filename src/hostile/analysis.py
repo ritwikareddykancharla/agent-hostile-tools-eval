@@ -128,6 +128,8 @@ def chaos_failure_category(r: dict[str, Any]) -> str:
         return "step limit reached"
     if b["tools_with_unusable_response"] > b["tools_recovered"]:
         return "stopped after an unrecovered fault"
+    if b["writes_committed"] == 0 and r["episode"]["final_text"].rstrip().endswith("?"):
+        return "asked the user instead of acting"
     if b["faults"].get("schema_drift"):
         return "wrong after a drifted response"
     if sum(v for k, v in b["faults"].items() if k != "slow") == 0:

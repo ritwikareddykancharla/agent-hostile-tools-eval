@@ -75,7 +75,15 @@ def run_episode(
             ep.stop, ep.error = "model_error", f"{type(e).__name__}: {e}"[:500]
             break
         ep.usage.add(reply.usage)
-        content = [b for b in reply.content if "text" in b or "toolUse" in b]
+        # Keep only the fields Converse accepts back (responses can carry extra keys such as `type`).
+        content = [
+            {"text": b["text"]}
+            if "text" in b
+            else {"toolUse": {k: b["toolUse"][k] for k in ("toolUseId", "name", "input") if k in b["toolUse"]}}
+            for b in reply.content
+            if "text" in b or "toolUse" in b
+        ]
+        content = [b for b in content if "toolUse" in b or b["text"].strip()]
         if not content:
             content = [{"text": ""}]
         messages.append({"role": "assistant", "content": content})

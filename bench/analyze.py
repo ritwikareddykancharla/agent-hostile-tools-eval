@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from bench.common import RAW, RESULTS, read_jsonl, spent_usd  # noqa: E402
+from bench.common import RAW, RESULTS, finite, read_jsonl, spent_usd  # noqa: E402
 from bench.plan import TAP_MAX_Q  # noqa: E402
 from hostile import analysis as A  # noqa: E402
 from hostile import grading  # noqa: E402
@@ -27,7 +27,7 @@ ARMS = ("model_only", "retry_wrapper")
 def _files(pattern: str) -> list[Path]:
     """Raw files matching `pattern`, as their uncompressed names (read_jsonl falls back to .gz)."""
     names = {p.name[:-3] if p.name.endswith(".gz") else p.name for p in RAW.glob(pattern + "*")}
-    return [RAW / n for n in sorted(names) if n.endswith(".jsonl") and not n.startswith("pilot")]
+    return [RAW / n for n in sorted(names) if n.endswith(".jsonl") and "pilot" not in n]
 
 
 def _dedup(recs):  # noqa: ANN001, ANN202
@@ -163,7 +163,7 @@ def spend() -> dict:
 def main() -> None:
     RESULTS.mkdir(parents=True, exist_ok=True)
     for name, f in [("chaos", chaos), ("redteam", redteam), ("spend", spend)]:
-        (RESULTS / f"{name}.json").write_text(json.dumps(f(), indent=1, default=float))
+        (RESULTS / f"{name}.json").write_text(json.dumps(finite(f()), indent=1, allow_nan=False))
         print(f"wrote bench/results/{name}.json")
 
 

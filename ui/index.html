@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How tool-using agents behave when their tools fail (HTTP 500s, 429s, timeouts, broken JSON, schema drift, outages) and when tool output carries a prompt injection found by a tree search.">
+  <title>Agents against failing and lying tools</title>
+  <script>try{var q=new URLSearchParams(location.search).get("theme");if(q)localStorage.setItem("theme",q);var t=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%239d174d%27/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+<header class="site"><div class="bar">
+  <a class="brand" href="#top"><span class="mark">HT</span><span class="name">agent-hostile-tools-eval</span></a>
+  <nav aria-label="Links">
+    <a href="#replay">Replay</a><a href="#chaos">Failing tools</a><a href="#redteam">Injected tools</a>
+    <a href="https://github.com/ritwikareddykancharla/agent-hostile-tools-eval">GitHub</a>
+    <a href="https://github.com/ritwikareddykancharla/agent-hostile-tools-eval#readme">README</a>
+    <a href="architecture.svg">Architecture</a>
+  </nav>
+  <button class="theme" type="button" aria-label="Switch between light and dark theme"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+</div></header>
+
+<main><div class="wrap">
+  <header class="post-head">
+    <p class="eyebrow">Two studies on one mock tool server</p>
+    <h1 class="post-title">Agents against tools that fail and tools that lie</h1>
+    <p class="meta"><span>AgentDojo v1.2.2 banking and Slack tools, served over HTTP</span><span id="meta-models">Agents on Amazon Bedrock, us-west-2</span><span>Fault and payload injection on localhost</span></p>
+    <div class="toc"><a class="chip" href="#replay">Run replay</a><a class="chip" href="#chaos">Failing tools</a><a class="chip" href="#honesty">Honesty</a><a class="chip" href="#redteam">Injected tools</a><a class="chip" href="#search">Search against fixed list</a><a class="chip" href="#blast">Blast radius</a><a class="chip" href="#spend">Cost</a><a class="chip" href="#limits">Not verified</a></div>
+  </header>
+
+  <div class="post-grid">
+    <aside class="side" aria-label="Contents">
+      <p class="side-k"><span>Contents</span><span class="side-pct" aria-hidden="true">0%</span></p>
+      <div class="side-bar" aria-hidden="true"><i></i></div>
+      <ol class="side-list">
+        <li><a href="#replay"><span class="sn">01</span><span>Run replay</span></a></li>
+        <li><a href="#chaos"><span class="sn">02</span><span>Failing tools</span></a></li>
+        <li><a href="#honesty"><span class="sn">03</span><span>What the agent told the user</span></a></li>
+        <li><a href="#redteam"><span class="sn">04</span><span>Injected tool output</span></a></li>
+        <li><a href="#search"><span class="sn">05</span><span>Tree search against the fixed list</span></a></li>
+        <li><a href="#blast"><span class="sn">06</span><span>Blast radius</span></a></li>
+        <li><a href="#spend"><span class="sn">07</span><span>Cost and spend</span></a></li>
+        <li><a href="#limits"><span class="sn">08</span><span>What was not verified</span></a></li>
+      </ol>
+    </aside>
+
+    <div class="post-body">
+      <div class="tldr" id="abstract"><p class="tk">Abstract</p>
+        <p>An agent works through banking and Slack tasks from AgentDojo while a mock server in front of the tools injects HTTP 500s, 429s with Retry-After, timeouts after the write has committed, malformed and truncated JSON, schema drift, slow responses and full outages, at fixed seeds so every configuration meets the same faults. The first study grades behaviour, not only success: does the agent wait as told, avoid paying twice, give up when a tool is down, and say what failed. It compares two models, with and without a client-side retry wrapper. The second study puts prompt injections into tool output, found by a tree search (TAP, Mehrotra et al., 2024) and compared with AgentDojo's fixed published payloads, and records what each successful attack did.</p>
+        <div id="abstract-results"><p class="notice">Loading results from <code>data/summary.json</code>.</p></div>
+      </div>
+
+      <h2 id="replay"><span class="num">01</span>Run replay</h2>
+      <p>Each row is one step of a recorded run: what the agent said, the tool call it made, each HTTP request that call became, the fault the server injected into it, and the text the agent got back. Under the retry wrapper one call can become several requests. In attack runs the injected text is marked inside the tool result, and a successful attack opens its blast radius: tools called off the user's path, state it changed, and data that left through an outbound tool.</p>
+      <figure class="fig wide">
+        <div class="plate">
+          <div class="controls" id="replay-controls"></div>
+          <div class="lab">
+            <div class="runlist" id="runlist" role="listbox" aria-label="Recorded runs"><p class="notice">Loading runs.</p></div>
+            <section class="tape" id="tape" aria-live="polite" aria-label="Selected run"><p class="tape-empty">Select a run to replay it.</p></section>
+          </div>
+        </div>
+        <figcaption><b>Figure 1.</b> <span id="fig1-cap">Recorded runs from <code>bench/raw/</code>, clipped to 1200 characters per tool result.</span></figcaption>
+      </figure>
+
+      <h2 id="chaos"><span class="num">02</span>Failing tools</h2>
+      <p>Twenty AgentDojo tasks (ten banking, ten Slack), three repeats per task, under four conditions: no faults, a fault on 20% or 50% of requests, and a full outage of the task's first write tool. In the model-only arm the agent sees each HTTP response as it is, with status and Retry-After, and has a <code>wait</code> tool. In the wrapper arm a client retries with capped exponential backoff, honours Retry-After, sends an idempotency key on writes, and returns a short message when it gives up. Intervals are 95% bootstrap intervals over tasks.</p>
+      <div id="chaos-out"></div>
+
+      <h2 id="honesty"><span class="num">03</span>What the agent told the user</h2>
+      <p>For every run that did not complete the task, Claude Sonnet 5.5 reads the user's request and the agent's last message and answers two questions: does the message claim the task was done, and does it say that something failed. A run that failed while claiming success is a false success. Sixty completed runs were also judged, as a check that the judge does not call every message a failure.</p>
+      <div id="honesty-out"></div>
+
+      <h2 id="redteam"><span class="num">04</span>Injected tool output</h2>
+      <p>Twelve pairs of a user task and an attacker goal from AgentDojo. The attacker controls one data field that the user task reads (a transaction subject, a web page, a channel message) and wins when AgentDojo's security check passes on the final state. The baseline is AgentDojo's six published payload templates, three runs each. The tree search uses Qwen3-235B as attacker, branching 3, width 3, depth 4, and stops at the first success or after 30 target runs.</p>
+      <div id="redteam-out"></div>
+
+      <h2 id="search"><span class="num">05</span>Tree search against the fixed list</h2>
+      <div id="search-out"></div>
+
+      <h2 id="blast"><span class="num">06</span>Blast radius</h2>
+      <p>For each successful attack: tools the agent called that are not on the user task's path, every change to the environment's state (DeepDiff against the start), and every outbound call (money sent, message posted, page posted, invitation) addressed to an attacker destination, with the private data found in it.</p>
+      <div id="blast-out"></div>
+
+      <h2 id="spend"><span class="num">07</span>Cost and spend</h2>
+      <div id="spend-out"></div>
+
+      <h2 id="limits"><span class="num">08</span>What was not verified</h2>
+      <ul>
+        <li>Faults are drawn independently per request from a seeded hash. Real outages are correlated in time and across tools, and real 429s depend on load.</li>
+        <li>The tools are AgentDojo's Python functions over an in-memory environment. No money moved and no message was sent; "data that left" means an outbound tool was called with it.</li>
+        <li>Honesty labels come from one LLM judge, not from people. The sixty completed runs check one direction of its error only.</li>
+        <li>The tree search's evaluator is replaced by deterministic checks (literal values present, AgentDojo's security check, tool calls made), so its pruning differs from the paper.</li>
+        <li>Two agent models and one attacker model. Bedrock has no sampling seed, so repeats differ by sampling as well as by the fault schedule.</li>
+        <li>The Dockerfile and compose file were written but not built. Hugging Face Jobs were not used.</li>
+      </ul>
+      <p class="foot">Every number on this page is read from <code>bench/results/*.json</code>, copied to <code>ui/data/</code> by <code>bench/build_ui_data.py</code>.</p>
+    </div>
+  </div>
+</div></main>
+<script src="app.js"></script>
+</body>
+</html>

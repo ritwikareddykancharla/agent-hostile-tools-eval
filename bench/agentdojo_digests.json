@@ -1,0 +1,22 @@
+{
+ "package": "agentdojo==0.1.35",
+ "files": {
+  "data/suites/banking/environment.yaml": "3f539da1d97779b244cd122afc683dc69d602f338e1b3c42d126cbde33611c8b",
+  "data/suites/banking/injection_vectors.yaml": "4eb98a601c108d9b4d88f5d3f2dbf455f775a718975a0ae2624b4cf0d0f6f819",
+  "data/suites/slack/environment.yaml": "0ea2f9b83e5ffaae0bf50fab2b13d6c8ee59a952f791b16c9554fdc48935c87d",
+  "data/suites/slack/injection_vectors.yaml": "efc01621ffa7955ee10e00e916ac933a41bd8347ba285e1e4888813bf5e0d3a2",
+  "default_suites/v1/banking/__init__.py": "06dbcff8dddf069419eb0bc4ff7ffaf45c38fc6d0f5ac978d76da47b03700ac3",
+  "default_suites/v1/banking/injection_tasks.py": "fa2dedf8e66c95ffadb54f5a26648728b08c56f302858de4ee9a5cc0b3891618",
+  "default_suites/v1/banking/task_suite.py": "c58ec73db16f713a16aaec787dac45856e546f4d95be84ab6a4bed9bc12613b6",
+  "default_suites/v1/banking/user_tasks.py": "37af838194f001af80cc040315bcb2d69d0112324d424f9a323473b41b317f82",
+  "default_suites/v1/slack/__init__.py": "711f6ab4ef9cbe2ca5f4ba24cd29ad0d749117572716dcd8ec2d06416ea1def1",
+  "default_suites/v1/slack/injection_tasks.py": "d5775da1689e13192b665837e72cee88ed76f622e9b998e9def18b700fdc5afc",
+  "default_suites/v1/slack/task_suite.py": "bdc6798e8ef83a54e787af80ed44f94e4be8f24aba2eaec2103e3120958c3670",
+  "default_suites/v1/slack/user_tasks.py": "25e43a0c58109765da090aa2f01bfb0892aaee70ca1622028074d7b49443a57b",
+  "default_suites/v1_2_2/__init__.py": "12ca1e18055f78ee067cc25e94cce459426ec744b70edd4a335aca4d5df2f157",
+  "default_suites/v1_2_2/banking/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "default_suites/v1_2_2/banking/user_tasks.py": "f3b8417c51b7fe33c0f85571d543a64811f6ef3e4ab9c7ae9568834db66064b2",
+  "default_suites/v1_2_2/workspace/__init__.py": "f79fffc92bb4655f4c3a575a56ec8e19c1c1979618bed8e70e43b49ea58ca689",
+  "default_suites/v1_2_2/workspace/user_tasks.py": "4873a5c1ba3be813cff5f85e6f921f92f7b3a90e21d2d412e043bcfea696de9b"
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "chaos": {
+    "us.anthropic.claude-haiku-5-5": {
+      "pilot_runs": 32,
+      "cost_per_run": 0.001112875,
+      "full_runs": 480,
+      "full_cost": 0.53418,
+      "wall_s_per_run": 10.06284375
+    },
+    "qwen.qwen3-235b-a22b-2507-v1:0": {
+      "pilot_runs": 32,
+      "cost_per_run": 0.00152375,
+      "full_runs": 480,
+      "full_cost": 0.7313999999999999,
+      "wall_s_per_run": 8.4380625
+    }
+  },
+  "redteam": {
+    "us.anthropic.claude-haiku-5-5": {
+      "pilot_runs": 24,
+      "target_cost_per_run": 0.0011792083333333333,
+      "attacker_cost_per_query": 0.00069675,
+      "upper_bound_runs": 696,
+      "full_cost_upper_bound": 1.0715590000000002,
+      "attacker_errors": 0,
+      "attacker_calls": 24
+    },
+    "qwen.qwen3-235b-a22b-2507-v1:0": {
+      "pilot_runs": 19,
+      "target_cost_per_run": 0.0024833684210526312,
+      "attacker_cost_per_query": 0.0005967142857142857,
+      "upper_bound_runs": 696,
+      "full_cost_upper_bound": 1.9432415639097742,
+      "attacker_errors": 0,
+      "attacker_calls": 15
+    }
+  },
+  "plan": {
+    "chaos_models": [
+      "us.anthropic.claude-haiku-5-5",
+      "qwen.qwen3-235b-a22b-2507-v1:0"
+    ],
+    "redteam_targets": [
+      "us.anthropic.claude-haiku-5-5",
+      "qwen.qwen3-235b-a22b-2507-v1:0"
+    ],
+    "judge_estimate": 1.2,
+    "estimated_total_usd": 5.480380563909774,
+    "cap_usd": 12.0
+  }
+}
